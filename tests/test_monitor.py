@@ -94,5 +94,18 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(r["price"], 115000)
         self.assertEqual(r["sku_status"], "SPEC_MATCH")
 
+    def test_manual_spec_match_ignores_part_number_but_checks_specs(self):
+        from spec_matcher import extract_identity as ex_id
+        ref = ex_id("Acer Aspire 3 A325-53 Intel Core i5-1334U 8GB DDR4 512GB SSD", "MPN: UN.34YSI.024")
+        pages = dict(self.pages)
+        pages["tech"] = """<html><head><meta property="product:price:amount" content="81900"></head>
+        <body><h1>Acer Aspire 3 A325-53-i5 Intel Core i5 1334U 8GB RAM 512GB SSD</h1>
+        <p>MPN: UN.34YSI.01B</p></body></html>"""
+        r = monitor.check_site("Techland", "tech", monitor.norm("UN.34YSI.024"),
+                               FakeSession(pages), ref.to_dict(), "MANUAL_SPEC_MATCH")
+        self.assertEqual(r["status"], "OK")
+        self.assertEqual(r["price"], 81900)
+        self.assertEqual(r["sku_status"], "MANUAL_SPEC_MATCH")
+
 if __name__=="__main__":
     unittest.main()

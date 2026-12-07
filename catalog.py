@@ -9,7 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from monitor import HEADERS, PRODUCTS_FILE, norm, check_site, visible_text
-from spec_matcher import extract_identity as extract_laptop_identity, extract_sku, effective_sku, compare_laptops
+from spec_matcher import extract_identity as extract_laptop_identity, extract_sku, effective_sku, compare_laptops, compare_specs_only
 
 UCC_CATEGORY = "https://www.ucc.com.bd/laptops"
 COMPETITOR_CATEGORIES = {
@@ -46,6 +46,11 @@ CACHE_VERSION = 2
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CACHE_FILE = os.getenv("CATALOG_CACHE_FILE", os.path.join(BASE_DIR, "catalog_cache.json"))
 CACHE_TTL_SECONDS = float(os.getenv("CATALOG_CACHE_TTL_DAYS", "7")) * 86400
+
+# Human-confirmed matches for pages the automatic matcher rejects because
+# both sides show real but different part numbers (same variant, different
+# retailer/region PN). See apply_manual_overrides and README.
+OVERRIDES_FILE = os.getenv("MANUAL_OVERRIDES_FILE", os.path.join(BASE_DIR, "overrides.json"))
 
 
 def load_cache(path):
@@ -277,7 +282,54 @@ def _load_existing_products(path):
     return None
 
 
-def build_catalog(output_file=None, write_output=True, use_cache=True, cache_file=None):
+def load_overrides(path):
+    """Human-confirmed manual matches: {product_id: {site: url}}."""
+    try:
+        with open(path, encoding="utf-8") as file:
+            data = json.load(file)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _clean_url(url):
+    return str(url or "").split("?", 1)[0].split("#", 1)[0]
+
+
+def apply_manual_overrides(products, competitor_index, overrides):
+    """Apply operator-confirmed matches that automatic matching rejected.
+
+    An override only takes effect when the override URL was actually found
+    in that retailer's Acer-category index *and* every extracted spec
+    (series/model/processor/RAM/storage) still matches, ignoring part
+    numbers. The price re-verification in monitor.py enforces the specs
+    again on every run (method MANUAL_SPEC_MATCH)."""
+    for product in products:
+        entries = overrides.get(product.get("id")) or overrides.get(norm(product.get("sku"))) or {}
+        if not isinstance(entries, dict):
+            continue
+        ref_identity = identity_from_dict(product["identity"])
+        for site, url in entries.items():
+            if site not in COMPETITOR_CATEGORIES:
+                print(f"  override ignored ({site}): unknown retailer for {product.get('id')}")
+                continue
+            clean_url = _clean_url(url)
+            candidate = next((r for r in competitor_index.get(site, [])
+                              if _clean_url(r["url"]) == clean_url), None)
+            if candidate is None:
+                print(f"  override not in {site} category index (skipped): {clean_url}")
+                continue
+            decision = compare_specs_only(ref_identity, identity_from_dict(candidate["identity"]))
+            if decision["matched"]:
+                product["urls"][site] = clean_url
+                product["match_methods"][site] = "MANUAL_SPEC_MATCH"
+                print(f"  override applied {site}: MANUAL_SPEC_MATCH -> {clean_url}")
+            else:
+                print(f"  override rejected {site} (specs differ: {decision.get('reasons')}): {clean_url}")
+    return products
+
+
+def build_catalog(output_file=None, write_output=True, use_cache=True, cache_file=None, overrides_file=None):
     """Discover the catalogue. ``write_output=False`` (dry runs) returns the
     products without touching products.json at all. The output path honours
     the PRODUCTS_FILE environment variable via monitor.PRODUCTS_FILE."""
@@ -351,6 +403,11 @@ def build_catalog(output_file=None, write_output=True, use_cache=True, cache_fil
                 if site in site_errors:
                     product.setdefault("site_errors", {})[site] = site_errors[site]
                 print(f"  {site}: {method}")
+
+        overrides = load_overrides(overrides_file or OVERRIDES_FILE)
+        if overrides:
+            apply_manual_overrides(products, competitor_index, overrides)
+
     if write_output:
         with open(output_file, "w", encoding="utf-8") as file:
             json.dump(products, file, ensure_ascii=False, indent=2)

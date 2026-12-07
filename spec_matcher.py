@@ -15,7 +15,7 @@ Two hard lessons baked in here (found by probing the live retailers):
    (the spec table comes before related products), across all patterns.
 """
 import re
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from typing import Optional
 
 def normalize(value):
@@ -207,3 +207,11 @@ def compare_laptops(a, b):
     if a.model and b.model and normalize(a.model) != normalize(b.model): diffs.append(f"model: {a.model} != {b.model}")
     if diffs: return {"matched": False, "method": "SPEC_CONFLICT", "reasons": diffs}
     return {"matched": True, "method": "SPEC_MATCH", "reasons": ["Acer series/model, processor, RAM and storage match"]}
+
+
+def compare_specs_only(a, b):
+    """Spec-fingerprint comparison ignoring part numbers entirely. Only for
+    human-confirmed manual overrides (see catalog.apply_manual_overrides):
+    the human asserts the pages are the same variant despite different
+    retailer/region part numbers, and every extracted spec must still match."""
+    return compare_laptops(replace(a, sku=None), replace(b, sku=None))

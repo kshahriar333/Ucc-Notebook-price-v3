@@ -143,5 +143,41 @@ class AcerCatalogueTests(unittest.TestCase):
         self.assertEqual(cache[url]["v"], catalog.CACHE_VERSION)
 
 
+    def test_manual_override_applies_when_specs_match(self):
+        from spec_matcher import extract_identity as ex
+        ref = ex("Acer Aspire 3 A325-53 Intel Core i5-1334U 8GB DDR4 512GB SSD", "MPN: UN.34YSI.024")
+        cand = ex("Acer Aspire 3 A325-53-i5 Intel Core i5 1334U 8GB RAM 512GB SSD", "MPN: UN.34YSI.01B")
+        product = {"id": "UN34YSI024", "identity": ref.to_dict(),
+                   "urls": {"Techland": ""}, "match_methods": {"Techland": "NO_MATCH"}}
+        index = {"Techland": [{"name": cand.sku, "sku": cand.sku, "identity": cand.to_dict(),
+                                "url": "https://www.techlandbd.com/acer-aspire-3-a325-53-i5-laptop"}]}
+        overrides = {"UN34YSI024": {"Techland": "https://www.techlandbd.com/acer-aspire-3-a325-53-i5-laptop?srsltid=xyz"}}
+        catalog.apply_manual_overrides([product], index, overrides)
+        self.assertEqual(product["match_methods"]["Techland"], "MANUAL_SPEC_MATCH")
+        self.assertEqual(product["urls"]["Techland"],
+                         "https://www.techlandbd.com/acer-aspire-3-a325-53-i5-laptop")
+
+    def test_manual_override_rejected_when_specs_differ(self):
+        from spec_matcher import extract_identity as ex
+        ref = ex("Acer Aspire 3 A325-53 Intel Core i5-1334U 8GB DDR4 512GB SSD", "MPN: UN.34YSI.024")
+        cand = ex("Acer Aspire 3 A325-53-i5 Intel Core i5 1334U 16GB DDR4 512GB SSD", "MPN: UN.34YSI.01B")
+        product = {"id": "UN34YSI024", "identity": ref.to_dict(),
+                   "urls": {"Techland": ""}, "match_methods": {"Techland": "NO_MATCH"}}
+        index = {"Techland": [{"name": "x", "sku": cand.sku, "identity": cand.to_dict(),
+                                "url": "https://www.techlandbd.com/other"}]}
+        overrides = {"UN34YSI024": {"Techland": "https://www.techlandbd.com/other"}}
+        catalog.apply_manual_overrides([product], index, overrides)
+        self.assertEqual(product["match_methods"]["Techland"], "NO_MATCH")
+
+    def test_manual_override_rejected_when_url_not_in_index(self):
+        from spec_matcher import extract_identity as ex
+        ref = ex("Acer Aspire 3 A325-53 Intel Core i5-1334U 8GB DDR4 512GB SSD", "MPN: UN.34YSI.024")
+        product = {"id": "UN34YSI024", "identity": ref.to_dict(),
+                   "urls": {"Techland": ""}, "match_methods": {"Techland": "NO_MATCH"}}
+        overrides = {"UN34YSI024": {"Techland": "https://www.techlandbd.com/not-discovered"}}
+        catalog.apply_manual_overrides([product], {"Techland": []}, overrides)
+        self.assertEqual(product["match_methods"]["Techland"], "NO_MATCH")
+
+
 if __name__ == "__main__":
     unittest.main()

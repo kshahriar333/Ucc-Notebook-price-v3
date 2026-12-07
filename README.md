@@ -39,6 +39,24 @@ pages. The monitor does not search the retailers' general catalogues.
 6. Send Telegram alerts when a verified price changes, a monitored page
    repeatedly fails, or a page recovers.
 
+### Manual match overrides
+
+Automatic matching rejects a page when both sides show real but different
+part numbers. Occasionally that is the *same variant* sold under a different
+retailer/region part number (e.g. UCC `UN.34YSI.024` vs Techland
+`UN.34YSI.01B`, with identical CPU/RAM/storage/OS/colour). For those cases
+only, a human can confirm the match in `overrides.json`, keyed by product id:
+
+```json
+{ "UN34YSI024": { "Techland": "https://www.techlandbd.com/acer-aspire-3-a325-53-i5-laptop" } }
+```
+
+An override takes effect only if the URL is found in that retailer's Acer
+category index **and** every extracted spec still matches (part numbers
+ignored). It is recorded as `MANUAL_SPEC_MATCH` and re-verified against the
+live page on every run — if the retailer's specs drift, its price is
+discarded again. Never use an override for a merely similar model.
+
 The first successful run sends one Telegram baseline summary even if an
 older `state.json` already exists (tracked via `_meta.baseline_sent`).
 Unmatched products are reported as not found/unverified.

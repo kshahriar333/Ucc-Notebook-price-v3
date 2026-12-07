@@ -207,17 +207,20 @@ def check_site(site, url, expected_norm, session, expected_identity=None, match_
         else:
             res["sku_status"] = "PRESENT" if expected_norm in norm(text) else "UNVERIFIED"
 
-    if match_method == "SPEC_MATCH" and expected_identity:
-        from spec_matcher import LaptopIdentity, extract_identity, compare_laptops
+    if match_method in ("SPEC_MATCH", "MANUAL_SPEC_MATCH") and expected_identity:
+        from spec_matcher import LaptopIdentity, extract_identity, compare_laptops, compare_specs_only
         candidate = extract_identity(h1text, text)
         reference = LaptopIdentity(**{k: expected_identity.get(k) for k in LaptopIdentity.__dataclass_fields__})
-        decision = compare_laptops(reference, candidate)
+        # Manual overrides assert same-variant despite different part numbers,
+        # so only the spec fingerprint is re-verified (every run).
+        decision = compare_specs_only(reference, candidate) \
+            if match_method == "MANUAL_SPEC_MATCH" else compare_laptops(reference, candidate)
         if not decision["matched"]:
             res["status"] = "SPEC_MISMATCH"
             res["error"] = "; ".join(decision.get("reasons", []))
             price = None
         else:
-            res["sku_status"] = "SPEC_MATCH"
+            res["sku_status"] = match_method
 
     if res["status"] == "SPEC_MISMATCH":
         pass
