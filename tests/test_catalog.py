@@ -86,7 +86,7 @@ class AcerCatalogueTests(unittest.TestCase):
                 raise AssertionError("network must not be touched for fresh cache")
 
         url = "https://www.startech.com.bd/acer-aspire-15"
-        cache = {url: {"name": "Acer Aspire 15", "sku": "UN.35MSI.02B",
+        cache = {url: {"name": "Acer Aspire 15", "sku": "UN.35MSI.02B", "v": catalog.CACHE_VERSION,
                        "identity": {"brand": "Acer"}, "fetched_at": _time.time()}}
         records = catalog.product_records(BoomSession(), [url], "Star Tech", cache=cache)
         self.assertEqual(len(records), 1)
@@ -120,6 +120,27 @@ class AcerCatalogueTests(unittest.TestCase):
         url, method = catalog.find_verified_match(None, "Star Tech", product, index)
         self.assertEqual(method, "SPEC_MATCH")
         self.assertTrue(url.startswith("https://www.startech.com.bd/"))
+
+
+    def test_product_records_refetches_old_cache_version(self):
+        import time as _time
+
+        class FakeResp:
+            status_code = 200
+            text = "<html><body><h1>Acer Aspire 15</h1><p>MPN: UN.35MSI.02B</p></body></html>"
+            def raise_for_status(self): pass
+
+        class FakeSession:
+            def get(self, url, headers=None, timeout=None):
+                return FakeResp()
+
+        url = "https://www.startech.com.bd/acer-aspire-15"
+        # Fresh timestamp but written by an older extractor version: must refetch.
+        cache = {url: {"name": "StaleVersion", "sku": "OLD", "v": catalog.CACHE_VERSION - 1,
+                       "identity": {}, "fetched_at": _time.time()}}
+        records = catalog.product_records(FakeSession(), [url], "Star Tech", cache=cache)
+        self.assertEqual(records[0]["sku"], "UN.35MSI.02B")
+        self.assertEqual(cache[url]["v"], catalog.CACHE_VERSION)
 
 
 if __name__ == "__main__":

@@ -40,6 +40,9 @@ EXACT_EXCLUDED_PATHS = {"acer", "laptops", "acer-brand-laptops"}
 # Identity cache: product title/SKU/specs rarely change, prices are always
 # fetched fresh by monitor.py. Caching identities avoids re-inspecting every
 # competitor detail page on every run. Disable with CATALOG_CACHE_TTL_DAYS=0.
+# CACHE_VERSION must be bumped whenever identity extraction logic changes,
+# otherwise pages cached by the old logic keep feeding stale identities.
+CACHE_VERSION = 2
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CACHE_FILE = os.getenv("CATALOG_CACHE_FILE", os.path.join(BASE_DIR, "catalog_cache.json"))
 CACHE_TTL_SECONDS = float(os.getenv("CATALOG_CACHE_TTL_DAYS", "7")) * 86400
@@ -63,6 +66,8 @@ def save_cache(path, cache):
 
 def _cache_fresh(entry, ttl_seconds, now=None):
     if not entry or ttl_seconds <= 0:
+        return False
+    if entry.get("v") != CACHE_VERSION:
         return False
     return (time.time() if now is None else now) - entry.get("fetched_at", 0) < ttl_seconds
 
@@ -222,7 +227,7 @@ def product_records(session, urls, site, cache=None, ttl_seconds=None):
                 record = {"name": title, "sku": sku, "identity": identity.to_dict(), "url": url}
                 records.append(record)
                 if cache is not None:
-                    cache[url] = {"name": title, "sku": sku,
+                    cache[url] = {"name": title, "sku": sku, "v": CACHE_VERSION,
                                   "identity": record["identity"], "fetched_at": time.time()}
         except Exception as exc:
             print(f"{site} detail skipped: {url} ({type(exc).__name__}: {str(exc)[:100]})")
