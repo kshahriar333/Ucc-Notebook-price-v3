@@ -57,6 +57,7 @@ jobs:
           python tests/test_monitor.py
           python tests/test_catalog.py
           python tests/test_spec_matcher.py
+          python tests/test_features.py
 
       - name: Discover UCC Acer laptops and monitor prices
         run: python monitor.py
@@ -69,7 +70,7 @@ jobs:
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add products.json state.json
+          git add products.json state.json price_history.jsonl
           if git diff --cached --quiet; then
             echo "No catalogue or price-state changes."
           else

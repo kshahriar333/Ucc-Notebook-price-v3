@@ -1,51 +1,110 @@
-# UCC Acer Laptop Price Monitor
+# UCC Acer Laptop Price Monitor (v3)
 
-This monitor is intentionally limited to **Acer laptops only**.
+This monitor is intentionally limited to **Acer laptops only**. It discovers
+Acer laptops at UCC, finds the same models at Ryans, Star Tech and Techland,
+verifies the manufacturer part number on every page, and sends a Telegram
+alert when a verified price changes, a page repeatedly fails, or a page
+recovers. Prices are never guessed: conflicting or unverifiable SKUs are
+reported as such and excluded from comparison.
 
 ## Product sources
 
 - UCC source category: https://www.ucc.com.bd/laptops
-  - The crawler opens the UCC laptop listing and keeps only product detail pages identified as Acer.
-  - Non-Acer products, including motherboard/model pages such as Z590 and Z690, are excluded.
+  - Only product detail pages identified as Acer are kept; non-Acer
+    products (including Z590/Z690 motherboard pages) are excluded.
 - Ryans Acer category: https://www.ryans.com/category/all-laptop-acer
 - Star Tech Acer category: https://www.startech.com.bd/acer-laptop
 - Techland Acer category: https://www.techlandbd.com/shop-laptop-computer/brand-laptops/shop-acer-laptop
 
-Competitor products are discovered only from the three Acer category pages above. The monitor does not search the retailers' general laptop catalogues.
+Competitor products are discovered only from these three Acer category
+pages. The monitor does not search the retailers' general catalogues.
 
 ## Matching and alerts
 
 1. Read the UCC Acer product title, SKU/MPN/Part Number and current price.
-2. Build an index of Acer product pages from each supplied retailer category.
-3. Match by exact normalized SKU / Part Number first. If a SKU is missing on either side, use a strict Acer specification fallback: series/model, full processor, RAM capacity/type, and storage capacity/type. If both sides show different SKUs, reject the match.
-4. Missing required specifications or conflicting processor/RAM/storage/model means no price comparison. Each accepted fallback is marked `SPEC_MATCH` and re-verified before reading its price.
-5. Save previous verified prices in `state.json`.
-6. Send Telegram alerts when a verified price changes, a monitored page repeatedly fails, or a page recovers.
+2. Build an index of Acer product pages from each retailer category.
+   Page title/SKU/specs are cached in `catalog_cache.json` for 7 days
+   (`CATALOG_CACHE_TTL_DAYS=0` disables); prices are always fetched fresh.
+3. Match by exact normalized SKU / Part Number first. If a SKU is missing
+   on either side, use a strict Acer specification fallback
+   (series/model, processor, RAM capacity/type, storage capacity/type).
+   If both sides show different SKUs, the match is rejected.
+   Part numbers are extracted by label priority — `Part No:`/`MPN:` beat a
+   retailer's own internal `SKU:` code (Star Tech shows its numeric
+   internal code first and the real Acer MPN in the spec table).
+4. Specs are taken from the product title first, then the spec table
+   (earliest in the page), so related-product sections can't pollute a match.
+5. Save previous verified prices in `state.json`; append every check to
+   `price_history.jsonl` (one JSON event per product/site/run).
+6. Send Telegram alerts when a verified price changes, a monitored page
+   repeatedly fails, or a page recovers.
 
-The first successful run sends one Telegram baseline summary even if an older `state.json` already exists. Later runs send price-change/recovery alerts rather than repeating the baseline. Unmatched products are reported as not found/unverified; the system does not invent competitor prices.
+The first successful run sends one Telegram baseline summary even if an
+older `state.json` already exists (tracked via `_meta.baseline_sent`).
+Unmatched products are reported as not found/unverified.
 
-## Schedule and setup
+## Configuration
 
-GitHub Actions runs every 6 hours and also runs after changes are pushed to `main`.
+Real environment variables only — a `.env` *file* is not read. See
+`.env.example`. GitHub Actions reads repository secrets with the same names.
 
-Required repository Actions secrets:
-- `TELEGRAM_BOT_TOKEN`
-- `TELEGRAM_CHAT_ID`
+| Variable | Default | Meaning |
+|---|---|---|
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | — | Required for real runs |
+| `FORCE_REPORT` | off | `1` = full report this run |
+| `PRICE_ALERT_MIN_PCT` | `0` (any change) | Only alert moves ≥ this % (stored price still updates, so slow drift alerts once a single move crosses the threshold) |
+| `USE_EXISTING_PRODUCTS` | off | `1` / `--use-existing-products` = skip discovery, monitor saved `products.json` |
+| `REPORT_FILE` | off | `--report prices.csv` or env = CSV snapshot each run |
+| `PRODUCTS_FILE`, `STATE_FILE`, `PRICE_HISTORY_FILE` | repo paths | Override data files |
+| `CATALOG_CACHE_TTL_DAYS`, `CATALOG_CACHE_FILE` | `7`, `catalog_cache.json` | Identity-cache tuning |
 
-Enable **Settings → Actions → General → Workflow permissions → Read and write permissions** so the workflow can save `products.json` and `state.json`.
+## Schedule and setup (GitHub Actions)
 
-## Run locally
+GitHub Actions runs every 6 hours, after pushes to `main`, and manually
+(`workflow_dispatch`, with an optional full report). Required secrets:
+`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Enable **Settings → Actions →
+General → Workflow permissions → Read and write permissions** so the bot can
+commit `products.json`, `state.json` and `price_history.jsonl` back.
+The identity cache is persisted between runs with `actions/cache`.
+
+## Run locally / on Android Termux
+
+Run from the repository root (data-file paths are relative to it):
 
 ```bash
+pkg install python git -y        # Termux; skip on desktop
+git clone https://github.com/kshahriar333/Ucc-Notebook-price-v3.git
+cd Ucc-Notebook-price-v3
+python -m venv .venv && source .venv/bin/activate   # optional but recommended
 pip install -r requirements.txt
-python -m py_compile monitor.py catalog.py
+
+# Offline regression tests (no network, no file writes)
 python tests/test_monitor.py
 python tests/test_catalog.py
+python tests/test_spec_matcher.py
+python tests/test_features.py
+
+# Live dry run: fetches real pages, prints would-be alerts, writes NOTHING
 python monitor.py --dry-run
+
+# Fast re-check without rediscovery:
+python monitor.py --dry-run --use-existing-products
+
+# Real run (Termux):
+export TELEGRAM_BOT_TOKEN="..." TELEGRAM_CHAT_ID="..."
+python monitor.py --report prices.csv
 ```
 
-The dry run accesses live pages but does not send Telegram messages or save monitoring state.
+On Termux keep the app in the foreground (or disable battery optimization /
+`termux-wake-lock`) during long scans — Android may kill background work.
+For unattended scheduling, GitHub Actions (above) is the recommended home;
+Termux is best for manual checks and debugging.
 
 ## Coverage notes
 
-A product without a visible UCC SKU, a retailer listing without the same SKU, a blocked retailer page, or a changed site layout remains unverified. Check the Actions logs for exact counts and skipped pages. Retailer category structures and anti-bot protections can change; full coverage cannot be assumed until the live run reports its counts.
+A product without a visible UCC SKU, a retailer listing without the same
+SKU, a blocked retailer page, or a changed site layout remains unverified.
+Check the Actions logs for exact counts. Retailer structures and anti-bot
+protections change over time; if a retailer suddenly matches nothing,
+inspect one of its product pages first — the usual cause is a part-number
+label change (`SKU:` vs `MPN:` vs `Part No:`) or specs moving sections.

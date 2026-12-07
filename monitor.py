@@ -9,6 +9,7 @@ sends a Telegram message when something changes.
 Run:  python monitor.py            (sends Telegram messages, saves state.json)
       python monitor.py --dry-run  (prints only; writes no products/state files)
 """
+import csv
 import json
 import os
 import re
@@ -23,6 +24,7 @@ from bs4 import BeautifulSoup
 BASE = os.path.dirname(os.path.abspath(__file__))
 PRODUCTS_FILE = os.getenv("PRODUCTS_FILE", os.path.join(BASE, "products.json"))
 STATE_FILE = os.getenv("STATE_FILE", os.path.join(BASE, "state.json"))
+HISTORY_FILE = os.getenv("PRICE_HISTORY_FILE", os.path.join(BASE, "price_history.jsonl"))
 
 SITE_ORDER = ["UCC", "Ryans", "Star Tech", "Techland"]
 MIN_PRICE, MAX_PRICE = 5_000, 2_000_000
@@ -144,8 +146,14 @@ def price_from_jsonld(soup):
 def price_from_text(text, anchor):
     """First price after the product heading. If an old price is followed
     right away by a lower price, the lower one is the selling price."""
-    start = text.find(anchor) if anchor else -1
-    start = max(start, 0)
+    start = 0
+    if anchor:
+        idx = text.find(anchor)
+        if idx >= 0:
+            # Start after the heading: digits inside the title itself
+            # (e.g. "Aspire 15 ৳85,000") would otherwise be matched first
+            # and consume the currency symbol of the real first price.
+            start = idx + len(anchor)
     found = []
     for m in AMT_RE.finditer(text, start):
         v = to_int((m.group(1) or m.group(2)))
@@ -258,7 +266,7 @@ def now_lines(urls, entries):
 
 
 # ------------------------------------------------------------------ core
-def run(products, state, fetch_session, now, force_report=False, sleep=1.5):
+def run(products, state, fetch_session, now, force_report=False, sleep=1.5, alert_pct=0.0):
     """Returns (messages, new_state). No file or network writes here."""
     first_run = not state
     new_state, messages = {}, []
@@ -298,7 +306,11 @@ def run(products, state, fetch_session, now, force_report=False, sleep=1.5):
             e = dict(prev)
             if res["status"] == "OK":
                 old, new = prev.get("price"), res["price"]
-                if old is not None and old != new:
+                if old is not None and old != new and (
+                        alert_pct <= 0 or abs(new - old) / old * 100 >= alert_pct):
+                    # Note: the stored price still updates below even when the
+                    # change is under the alert threshold, so slow drift alerts
+                    # only once a single move crosses the threshold.
                     changes.append((site, old, new))
                     e["last_change"] = today
                 if prev.get("alerted"):
@@ -344,6 +356,81 @@ def run(products, state, fetch_session, now, force_report=False, sleep=1.5):
                             + f"\n\n🕒 {stamp}")
 
     return messages, new_state
+
+
+# ------------------------------------------------------------------ history/report
+def build_history_events(products, new_state, now):
+    """One time-series event per (product, site) for this run."""
+    stamp = now.isoformat()
+    events = []
+    for p in products:
+        urls = p.get("urls") or {}
+        key = p.get("id") or urls.get("UCC")
+        entries = new_state.get(key, {})
+        for site in SITE_ORDER:
+            if site not in urls:
+                continue
+            e = entries.get(site) or {}
+            events.append({"ts": stamp, "id": key, "sku": p.get("sku"),
+                           "site": site, "price": e.get("price"),
+                           "status": e.get("status", "ERROR")})
+    return events
+
+
+def append_history(path, events):
+    if not events:
+        return
+    with open(path, "a", encoding="utf-8") as f:
+        for event in events:
+            f.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+
+def load_history(path):
+    events = []
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = f.readlines()
+    except OSError:
+        return events
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            events.append(json.loads(line))
+        except ValueError:
+            continue
+    return events
+
+
+def price_trend(events, product_id, site):
+    points = [e["price"] for e in events
+              if e.get("id") == product_id and e.get("site") == site
+              and isinstance(e.get("price"), (int, float))]
+    if not points:
+        return None
+    change = points[-1] - points[0]
+    return {"points": len(points), "first": points[0], "last": points[-1],
+            "min": min(points), "max": max(points), "change": change,
+            "change_pct": round(change / points[0] * 100, 2) if points[0] else None}
+
+
+def write_price_report(path, products, new_state, now):
+    stamp = now.isoformat()
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["checked_at", "id", "sku", "name", "site", "price", "status", "url"])
+        for p in products:
+            urls = p.get("urls") or {}
+            key = p.get("id") or urls.get("UCC") or ""
+            entries = new_state.get(key, {})
+            for site in SITE_ORDER:
+                if site not in urls:
+                    continue
+                e = entries.get(site) or {}
+                writer.writerow([stamp, key, p.get("sku") or "", p.get("name") or "",
+                                 site, e.get("price") or "", e.get("status", ""), urls.get(site, "")])
+    return path
 
 
 # ------------------------------------------------------------------ io
@@ -405,10 +492,20 @@ def main():
         sys.exit("UCC catalogue discovery returned no products.")
     state = load_json(STATE_FILE, {})
     force = os.getenv("FORCE_REPORT", "").lower() in ("1", "true", "yes")
+    try:
+        alert_pct = float(os.getenv("PRICE_ALERT_MIN_PCT", "") or 0)
+    except ValueError:
+        alert_pct = 0.0
+    report_path = os.getenv("REPORT_FILE") or None
+    if "--report" in sys.argv:
+        idx = sys.argv.index("--report")
+        if idx + 1 < len(sys.argv):
+            report_path = sys.argv[idx + 1]
     now = datetime.now(ZoneInfo("Asia/Dhaka"))
 
     with requests.Session() as session:
-        messages, new_state = run(products, state, session, now, force_report=force)
+        messages, new_state = run(products, state, session, now,
+                                  force_report=force, alert_pct=alert_pct)
 
     # Send one guaranteed baseline summary after the first successful scan,
     # even if an older state.json already exists from a previous monitor version.
@@ -434,6 +531,14 @@ def main():
         else:
             send_telegram(m, token, chat_id)   # if this fails, state is NOT saved
     print(f"Done. Messages: {len(messages)}")
+
+    if report_path:
+        write_price_report(report_path, products, new_state, now)
+        print(f"Price report written: {report_path}")
+
+    if not dry:
+        append_history(HISTORY_FILE, build_history_events(products, new_state, now))
+        print(f"Price history appended: {HISTORY_FILE}")
 
     if not dry and new_state != state:
         tmp = STATE_FILE + ".tmp"
