@@ -90,7 +90,7 @@
     "identity": {
       "brand": "Acer",
       "series": "ASPIRE 3",
-      "model": null,
+      "model": "A324-53",
       "processor": "CORE 3 100U",
       "ram_gb": 8,
       "ram_type": "DDR4",
@@ -118,7 +118,7 @@
     "identity": {
       "brand": "Acer",
       "series": "ASPIRE 3",
-      "model": null,
+      "model": "A325-42",
       "processor": "RYZEN 3 5300U",
       "ram_gb": 8,
       "ram_type": "DDR4",
@@ -146,7 +146,7 @@
     "identity": {
       "brand": "Acer",
       "series": "ASPIRE 3",
-      "model": null,
+      "model": "A325-53",
       "processor": "CORE I3-1305U",
       "ram_gb": 8,
       "ram_type": "DDR4",
@@ -174,7 +174,7 @@
     "identity": {
       "brand": "Acer",
       "series": "ASPIRE 3",
-      "model": null,
+      "model": "A325-53",
       "processor": "CORE I5-1334U",
       "ram_gb": 8,
       "ram_type": "DDR4",
@@ -202,7 +202,7 @@
     "identity": {
       "brand": "Acer",
       "series": "ASPIRE 7",
-      "model": "AX101 AND",
+      "model": "A715-79G",
       "processor": "CORE 5 210H",
       "ram_gb": 16,
       "ram_type": "DDR4",
@@ -212,15 +212,15 @@
     },
     "urls": {
       "UCC": "https://www.ucc.com.bd/acer-aspire-7-a715-79g-intel-core-5-210h-16gb-ddr4-512-pcie-nvme-rtx-3050-4gb-graphics-fhd-ips-144hz-flame-black-gaming-laptop",
-      "Ryans": "",
-      "Star Tech": "",
-      "Techland": ""
+      "Ryans": "https://www.ryans.com/acer-aspire-7-a715-79g-intel-core-5-210h-gaming-laptop",
+      "Star Tech": "https://www.startech.com.bd/acer-aspire-7-a715-79g-core-5-laptop",
+      "Techland": "https://www.techlandbd.com/acer-aspire-7-a715-79g-intel-core-5-210h-gaming-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
-      "Ryans": "NO_MATCH",
-      "Star Tech": "NO_MATCH",
-      "Techland": "NO_MATCH"
+      "Ryans": "SPEC_MATCH",
+      "Star Tech": "SPEC_MATCH",
+      "Techland": "SPEC_MATCH"
     }
   },
   {
@@ -258,7 +258,7 @@
     "identity": {
       "brand": "Acer",
       "series": null,
-      "model": "RJ45 LAN",
+      "model": "A620 B650",
       "processor": "CORE ULTRA 7 255HX",
       "ram_gb": 16,
       "ram_type": "DDR5",

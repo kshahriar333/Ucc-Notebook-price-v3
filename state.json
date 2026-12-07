@@ -1,22 +1,25 @@
 {
   "A71579G": {
     "Ryans": {
-      "alerted": true,
-      "fails": 23,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 108400,
+      "sku_status": "SPEC_MATCH",
+      "status": "OK"
     },
     "Star Tech": {
-      "alerted": true,
-      "fails": 23,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 115000,
+      "sku_status": "SPEC_MATCH",
+      "status": "OK"
     },
     "Techland": {
-      "alerted": true,
-      "fails": 23,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 110500,
+      "sku_status": "SPEC_MATCH",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,
@@ -36,7 +39,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 23,
+      "fails": 24,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -65,7 +68,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 23,
+      "fails": 24,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -133,7 +136,7 @@
     },
     "Techland": {
       "alerted": true,
-      "fails": 23,
+      "fails": 24,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
