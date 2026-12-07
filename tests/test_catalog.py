@@ -109,5 +109,18 @@ class AcerCatalogueTests(unittest.TestCase):
         self.assertEqual(records[0]["sku"], "UN.35MSI.02B")
 
 
+    def test_model_as_sku_product_matches_by_specs(self):
+        from spec_matcher import extract_identity as ex
+        ref = ex("Acer Aspire 7 A715-79G Intel Core 5 210H 16GB DDR4 512GB SSD", "SKU: A715-79G")
+        cand = ex("Acer Aspire 7 A715-79G Core 5 210H 16GB DDR4 512GB SSD", "MPN: UN.DWCSI.004")
+        product = {"identity": ref.to_dict()}
+        index = {"Star Tech": [{"name": "Acer Aspire 7 A715-79G", "sku": "UN.DWCSI.004",
+                                 "identity": cand.to_dict(),
+                                 "url": "https://www.startech.com.bd/acer-aspire-7-a715-79g-core-5-laptop"}]}
+        url, method = catalog.find_verified_match(None, "Star Tech", product, index)
+        self.assertEqual(method, "SPEC_MATCH")
+        self.assertTrue(url.startswith("https://www.startech.com.bd/"))
+
+
 if __name__ == "__main__":
     unittest.main()

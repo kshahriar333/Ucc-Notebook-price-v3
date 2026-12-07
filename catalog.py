@@ -9,7 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from monitor import HEADERS, PRODUCTS_FILE, norm, check_site, visible_text
-from spec_matcher import extract_identity as extract_laptop_identity, extract_sku, compare_laptops
+from spec_matcher import extract_identity as extract_laptop_identity, extract_sku, effective_sku, compare_laptops
 
 UCC_CATEGORY = "https://www.ucc.com.bd/laptops"
 COMPETITOR_CATEGORIES = {
@@ -251,7 +251,7 @@ def find_verified_match(session, site, reference, index):
     # fingerprint. Conflicting SKUs are explicitly excluded.
     for record in index.get(site, []):
         candidate = identity_from_dict(record["identity"])
-        if ref_identity.sku and candidate.sku:
+        if effective_sku(ref_identity) and effective_sku(candidate):
             continue
         decision = compare_laptops(ref_identity, candidate)
         if decision["matched"] and decision["method"] == "SPEC_MATCH":

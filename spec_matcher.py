@@ -94,8 +94,9 @@ _SERIES_PATTERNS = [
     r"\b(CHROMEBOOK\s*\d{1,2})\b",
 ]
 _MODEL_PATTERNS = [
-    r"\b([A-Z]{2,4}\d{2,3}[- ][A-Z0-9]{2,12})\b",
-    r"\b([A-Z]{2,4}\d{2,3})\b",
+    # 1-4 letter prefixes: A715-79G as well as older AS15-42 style models.
+    r"\b([A-Z]{1,4}\d{2,3}[- ][A-Z0-9]{2,12})\b",
+    r"\b([A-Z]{1,4}\d{2,3})\b",
 ]
 
 def _earliest(patterns, text):
@@ -143,6 +144,9 @@ def _storage_in(text):
         candidates.append((m.start(), int(m.group(1)) * 1024, m.group(2).upper()))
     for m in re.finditer(r"\b([1-9])\s*TB\s*" + pcie + r"NVME\b", text, re.I):
         candidates.append((m.start(), int(m.group(1)) * 1024, "SSD"))
+    # Bare "512 PCIe NVMe" without the GB unit (common in UCC titles).
+    for m in re.finditer(r"\b(\d{3,4})\s*PCIE\S*(?:\s+GEN\d)?\s*NVME\b", text, re.I):
+        candidates.append((m.start(), int(m.group(1)), "SSD"))
     if candidates:
         _, gb, stype = min(candidates)
         return gb, stype
@@ -178,8 +182,18 @@ def extract_identity(title, page_text):
 
     return LaptopIdentity(brand, series, model, cpu, ram, rtype, storage, stype, sku)
 
+def effective_sku(identity):
+    """The manufacturer part number, or None when the 'SKU' is just the
+    model number itself (e.g. UCC lists A715-79G). Such a value carries no
+    variant information, so it must not veto a spec-identical match against
+    a page showing the real MPN (e.g. UN.DWCSI.004)."""
+    if identity.sku and identity.model and normalize(identity.sku) == normalize(identity.model):
+        return None
+    return identity.sku
+
+
 def compare_laptops(a, b):
-    sa, sb = normalize(a.sku), normalize(b.sku)
+    sa, sb = normalize(effective_sku(a)), normalize(effective_sku(b))
     if sa and sb:
         return {"matched": sa == sb, "method": "EXACT_SKU" if sa == sb else "SKU_CONFLICT", "reasons": ["SKU exact" if sa == sb else "SKU differs"]}
     required = ("brand", "series", "processor", "ram_gb", "storage_gb", "storage_type")

@@ -81,5 +81,18 @@ class MonitorTests(unittest.TestCase):
         chunks = monitor.chunk_text("x" * 1200, limit=500)
         self.assertEqual([len(c) for c in chunks], [500, 500, 200])
 
+    def test_spec_match_bypasses_model_as_sku_mismatch(self):
+        from spec_matcher import extract_identity as ex_id
+        ref = ex_id("Acer Aspire 7 A715-79G Intel Core 5 210H 16GB DDR4 512GB SSD", "SKU: A715-79G")
+        pages = dict(self.pages)
+        pages["star"] = """<html><head><meta property="product:price:amount" content="115000"></head>
+        <body><h1>Acer Aspire 7 A715-79G Core 5 210H 16GB DDR4 512GB SSD</h1>
+        <p>MPN: UN.DWCSI.004</p></body></html>"""
+        r = monitor.check_site("Star Tech", "star", monitor.norm("A715-79G"),
+                               FakeSession(pages), ref.to_dict(), "SPEC_MATCH")
+        self.assertEqual(r["status"], "OK")
+        self.assertEqual(r["price"], 115000)
+        self.assertEqual(r["sku_status"], "SPEC_MATCH")
+
 if __name__=="__main__":
     unittest.main()

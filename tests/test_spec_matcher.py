@@ -60,4 +60,23 @@ class StarTechRegressionTests(_u2.TestCase):
         a = extract_identity("Acer Aspire 5 A515-58M Core i5-1335U 16GB DDR5 512GB NVMe", "")
         self.assertEqual(a.storage_gb, 512)
         self.assertEqual(a.storage_type, "SSD")
+    def test_single_letter_model_prefix(self):
+        a = extract_identity("Acer Aspire 7 A715-79G Intel Core 5 210H 16GB DDR4 512GB SSD", "")
+        self.assertEqual(a.model, "A715-79G")
+    def test_model_as_sku_allows_spec_fallback_with_real_mpn(self):
+        # UCC lists only the model as its "SKU"; Star Tech shows the real MPN.
+        a = extract_identity(
+            "Acer Aspire 7 A715-79G Intel Core 5 210H 16GB DDR4 512 PCIe NVMe RTX 3050", "SKU: A715-79G")
+        b = extract_identity(
+            "Acer Aspire 7 A715-79G Core 5 210H RTX 3050 4GB Gaming Laptop",
+            "MPN: UN.DWCSI.004 Memory: 16GB DDR4 Storage: 512GB PCIe NVMe SSD")
+        d = compare_laptops(a, b)
+        self.assertTrue(d["matched"], d)
+        self.assertEqual(d["method"], "SPEC_MATCH")
+    def test_model_as_sku_still_rejects_different_variant(self):
+        a = extract_identity(
+            "Acer Aspire 7 A715-79G Intel Core 5 210H 16GB DDR4 512GB SSD", "SKU: A715-79G")
+        b = extract_identity(
+            "Acer Aspire 7 A715-79G Core 5 210H 8GB DDR4 512GB SSD", "MPN: UN.DWCSI.004")
+        self.assertFalse(compare_laptops(a, b)["matched"])
 if __name__=="__main__": unittest.main()
