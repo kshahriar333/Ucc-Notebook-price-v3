@@ -2,19 +2,19 @@
   "A71579G": {
     "Ryans": {
       "alerted": true,
-      "fails": 21,
+      "fails": 22,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 21,
+      "fails": 22,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "Techland": {
       "alerted": true,
-      "fails": 21,
+      "fails": 22,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -36,7 +36,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 21,
+      "fails": 22,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -65,7 +65,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 21,
+      "fails": 22,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -93,10 +93,11 @@
       "status": "OK"
     },
     "Star Tech": {
-      "alerted": true,
-      "fails": 21,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 67900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Techland": {
       "alerted": false,
@@ -124,22 +125,24 @@
       "status": "OK"
     },
     "Star Tech": {
-      "alerted": true,
-      "fails": 21,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 81900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Techland": {
       "alerted": true,
-      "fails": 21,
+      "fails": 22,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
     "UCC": {
       "alerted": false,
       "fails": 0,
-      "price": 279900,
-      "sku_status": "PRESENT",
+      "last_change": "2026-12-08",
+      "price": 81900,
+      "sku_status": "VERIFIED",
       "status": "OK"
     }
   },
@@ -152,10 +155,11 @@
       "status": "OK"
     },
     "Star Tech": {
-      "alerted": true,
-      "fails": 21,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 71900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Techland": {
       "alerted": false,
@@ -182,10 +186,11 @@
       "status": "OK"
     },
     "Star Tech": {
-      "alerted": true,
-      "fails": 21,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 85000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Techland": {
       "alerted": false,
@@ -206,15 +211,17 @@
     "Ryans": {
       "alerted": false,
       "fails": 0,
-      "price": 64500,
+      "last_change": "2026-12-08",
+      "price": 59000,
       "sku_status": "VERIFIED",
       "status": "OK"
     },
     "Star Tech": {
-      "alerted": true,
-      "fails": 21,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 64500,
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Techland": {
       "alerted": false,
@@ -240,17 +247,17 @@
       "status": "OK"
     },
     "Star Tech": {
-      "alerted": true,
-      "fails": 20,
+      "alerted": false,
+      "fails": 0,
       "price": 77500,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Techland": {
       "alerted": false,
       "fails": 0,
-      "last_change": "2026-12-04",
-      "price": 76500,
+      "last_change": "2026-12-08",
+      "price": 77500,
       "sku_status": "VERIFIED",
       "status": "OK"
     },
@@ -271,10 +278,11 @@
       "status": "OK"
     },
     "Star Tech": {
-      "alerted": true,
-      "fails": 21,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 59000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Techland": {
       "alerted": false,
@@ -292,7 +300,7 @@
     }
   },
   "_meta": {
-    "baseline_date": "2026-11-25T22:11:17.490312+06:00",
+    "baseline_date": "2026-12-08T01:10:04.632164+06:00",
     "baseline_sent": true
   }
 }
