@@ -75,6 +75,26 @@ jobs:
             echo "No catalogue or price-state changes."
           else
             git commit -m "Refresh UCC Acer catalogue and price history [skip ci]"
-            git pull --rebase origin "${{ github.ref_name }}"
+            git fetch origin main
+            # A run triggered earlier may have bot-committed while this scan
+            # was running (runs pin the trigger-time SHA). Rebase onto it;
+            # price_history.jsonl is append-only, so union-merge both sides
+            # instead of failing on the inevitable EOF conflict.
+            if ! git rebase origin/main; then
+              echo "Rebase conflict (concurrent bot commit); resolving..."
+              git show :3:price_history.jsonl > /tmp/history_theirs.jsonl 2>/dev/null || true
+              git checkout --ours price_history.jsonl
+              cat /tmp/history_theirs.jsonl >> price_history.jsonl
+              sort -u price_history.jsonl > /tmp/history_merged.jsonl
+              mv /tmp/history_merged.jsonl price_history.jsonl
+              git add price_history.jsonl
+              for f in products.json state.json; do
+                if git ls-files -u --error-unmatch "$f" >/dev/null 2>&1; then
+                  git checkout --ours -- "$f"
+                  git add "$f"
+                fi
+              done
+              GIT_EDITOR=true git rebase --continue
+            fi
             git push
           fi
