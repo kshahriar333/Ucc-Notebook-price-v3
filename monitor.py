@@ -46,8 +46,10 @@ PROBLEM_TEXT = {
     "SKU_MISMATCH": "page shows a DIFFERENT SKU",
     "SKU_UNVERIFIED": "SKU could not be confirmed; price not compared",
     "SPEC_MISMATCH": "specification fallback verification failed; price not compared",
+    "OUT_OF_STOCK": "product is out of stock at this store",
     "NO_MATCH": "same-SKU product page not found",
 }
+OUT_OF_STOCK_MARKERS = ("out of stock", "out-of-stock", "stock out")
 
 
 # ------------------------------------------------------------------ helpers
@@ -156,6 +158,12 @@ def price_from_text(text, anchor):
             start = idx + len(anchor)
     found = []
     for m in AMT_RE.finditer(text, start):
+        # Only look near the heading: further down the page are similar/
+        # related products whose prices must never be attributed to this one
+        # (e.g. an out-of-stock Ryans page has no price of its own, but the
+        # Similar Products section below shows other laptops' prices).
+        if m.start() > start + 8000:
+            break
         v = to_int((m.group(1) or m.group(2)))
         if v:
             found.append((v, m.start(), m.end()))
@@ -177,6 +185,26 @@ def price_from_selectors(soup):
             if v:
                 return v
     return None
+
+
+def looks_out_of_stock(soup, text, anchor):
+    """True when the product's own buy-box says it cannot be bought.
+
+    Checks price elements first, then the page segment right after the
+    heading (where stock status lives). Without this, an out-of-stock page
+    has no price of its own and extraction can borrow a related product's
+    price from further down the page."""
+    for sel in PRICE_SELECTORS:
+        for tag in soup.select(sel):
+            if any(marker in tag.get_text(" ").lower() for marker in OUT_OF_STOCK_MARKERS):
+                return True
+    start = 0
+    if anchor:
+        idx = text.find(anchor)
+        if idx >= 0:
+            start = idx + len(anchor)
+    segment = text[start:start + 3500].lower()
+    return any(marker in segment for marker in OUT_OF_STOCK_MARKERS)
 
 
 def check_site(site, url, expected_norm, session, expected_identity=None, match_method=None):
@@ -231,6 +259,9 @@ def check_site(site, url, expected_norm, session, expected_identity=None, match_
     elif expected_norm and res["sku_status"] == "UNVERIFIED":
         res["status"] = "SKU_UNVERIFIED"
         res["error"] = "page did not expose the expected SKU"
+        price = None
+    elif looks_out_of_stock(soup, text, h1text):
+        res["status"] = "OUT_OF_STOCK"
         price = None
     elif price is None:
         res["status"] = "NO_PRICE"
@@ -323,6 +354,8 @@ def run(products, state, fetch_session, now, force_report=False, sleep=1.5, aler
             else:
                 fails = prev.get("fails", 0) + 1
                 e.update(status=res["status"], fails=fails, sku_status=res["sku_status"])
+                if res["status"] == "OUT_OF_STOCK":
+                    e["price"] = None  # never carry a borrowed/stale price forward
                 limit = 1 if res["status"] == "SKU_MISMATCH" else 2
                 if fails >= limit and not prev.get("alerted"):
                     problems.append((site, res))

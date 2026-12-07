@@ -107,5 +107,21 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(r["price"], 81900)
         self.assertEqual(r["sku_status"], "MANUAL_SPEC_MATCH")
 
+    def test_out_of_stock_page_borrows_no_related_price(self):
+        pages = dict(self.pages)
+        filler = "specification details redacted prose " * 400
+        pages["ryans"] = f"""<html><body>
+        <h1>Acer Aspire 15 AS15-42-R3 Ryzen 3 7330U 8GB RAM 512GB SSD</h1>
+        <div class="price">Out Of Stock</div>
+        <p>Part No: {SKU}</p><p>{filler}</p>
+        <p>Similar Products Acer Aspire 3 Tk 59,000</p></body></html>"""
+        r = monitor.check_site("Ryans", "ryans", monitor.norm(SKU), FakeSession(pages))
+        self.assertEqual(r["status"], "OUT_OF_STOCK")
+        self.assertIsNone(r["price"])
+
+    def test_price_from_text_ignores_distant_related_price(self):
+        text = "Acer Aspire 15 AS15-42 " + ("filler words here " * 800) + "Tk 59,000"
+        self.assertIsNone(monitor.price_from_text(text, "Acer Aspire 15 AS15-42"))
+
 if __name__=="__main__":
     unittest.main()
