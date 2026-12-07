@@ -1,0 +1,298 @@
+{
+  "A71579G": {
+    "Ryans": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 109900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    }
+  },
+  "NHQX9SI001": {
+    "Ryans": {
+      "alerted": false,
+      "fails": 0,
+      "price": 279900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": false,
+      "fails": 0,
+      "price": 279900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 279900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    }
+  },
+  "UN34GSI033": {
+    "Ryans": {
+      "alerted": false,
+      "fails": 0,
+      "price": 88000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": false,
+      "fails": 0,
+      "price": 87000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 88000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    }
+  },
+  "UN34RSI01X": {
+    "Ryans": {
+      "alerted": false,
+      "fails": 0,
+      "price": 67900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": false,
+      "fails": 0,
+      "last_change": "2026-12-03",
+      "price": 66500,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 67900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    }
+  },
+  "UN34YSI024": {
+    "Ryans": {
+      "alerted": false,
+      "fails": 0,
+      "last_change": "2026-12-07",
+      "price": 79900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 279900,
+      "sku_status": "PRESENT",
+      "status": "OK"
+    }
+  },
+  "UN34YSI025": {
+    "Ryans": {
+      "alerted": false,
+      "fails": 0,
+      "price": 76000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": false,
+      "fails": 0,
+      "last_change": "2026-12-03",
+      "price": 70000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 71900,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    }
+  },
+  "UN35MSI026": {
+    "Ryans": {
+      "alerted": false,
+      "fails": 0,
+      "price": 85000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": false,
+      "fails": 0,
+      "price": 85000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 85000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    }
+  },
+  "UN35MSI027": {
+    "Ryans": {
+      "alerted": false,
+      "fails": 0,
+      "price": 64500,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": false,
+      "fails": 0,
+      "price": 64500,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 64500,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    }
+  },
+  "UN35MSI02B": {
+    "Ryans": {
+      "alerted": false,
+      "fails": 0,
+      "price": 77500,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 20,
+      "price": 77500,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": false,
+      "fails": 0,
+      "last_change": "2026-12-04",
+      "price": 76500,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 77500,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    }
+  },
+  "UN37GSI007": {
+    "Ryans": {
+      "alerted": false,
+      "fails": 0,
+      "price": 59000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "Star Tech": {
+      "alerted": true,
+      "fails": 21,
+      "sku_status": "UNVERIFIED",
+      "status": "NO_MATCH"
+    },
+    "Techland": {
+      "alerted": false,
+      "fails": 0,
+      "price": 59000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    },
+    "UCC": {
+      "alerted": false,
+      "fails": 0,
+      "price": 59000,
+      "sku_status": "VERIFIED",
+      "status": "OK"
+    }
+  },
+  "_meta": {
+    "baseline_date": "2026-11-25T22:11:17.490312+06:00",
+    "baseline_sent": true
+  }
+}
