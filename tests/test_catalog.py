@@ -79,5 +79,35 @@ class AcerCatalogueTests(unittest.TestCase):
         self.assertEqual(links, {"https://www.startech.com.bd/acer-aspire-15-as15-42-r7"})
 
 
+    def test_product_records_uses_fresh_cache_without_fetching(self):
+        import time as _time
+        class BoomSession:
+            def get(self, url, headers=None, timeout=None):
+                raise AssertionError("network must not be touched for fresh cache")
+
+        url = "https://www.startech.com.bd/acer-aspire-15"
+        cache = {url: {"name": "Acer Aspire 15", "sku": "UN.35MSI.02B",
+                       "identity": {"brand": "Acer"}, "fetched_at": _time.time()}}
+        records = catalog.product_records(BoomSession(), [url], "Star Tech", cache=cache)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["sku"], "UN.35MSI.02B")
+
+    def test_product_records_refetches_stale_cache(self):
+        class FakeResp:
+            status_code = 200
+            text = "<html><body><h1>Acer Aspire 15</h1><p>MPN: UN.35MSI.02B</p></body></html>"
+            def raise_for_status(self): pass
+
+        class FakeSession:
+            def get(self, url, headers=None, timeout=None):
+                return FakeResp()
+
+        url = "https://www.startech.com.bd/acer-aspire-15"
+        cache = {url: {"name": "Stale", "sku": "OLD", "identity": {}, "fetched_at": 0}}
+        records = catalog.product_records(FakeSession(), [url], "Star Tech",
+                                          cache=cache, ttl_seconds=3600)
+        self.assertEqual(records[0]["sku"], "UN.35MSI.02B")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -347,11 +347,28 @@ def run(products, state, fetch_session, now, force_report=False, sleep=1.5):
 
 
 # ------------------------------------------------------------------ io
+def chunk_text(text, limit=3900):
+    """Split a message on line boundaries when possible (never mid-line
+    unless a single line exceeds the limit)."""
+    chunks = []
+    while len(text) > limit:
+        cut = text.rfind("\n", 0, limit)
+        if cut <= 0:
+            chunks.append(text[:limit])
+            text = text[limit:]
+        else:
+            chunks.append(text[:cut])
+            text = text[cut + 1:]
+    if text:
+        chunks.append(text)
+    return chunks
+
+
 def send_telegram(text, token, chat_id):
-    for i in range(0, len(text), 3900):
+    for chunk in chunk_text(text):
         r = requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
-            data={"chat_id": chat_id, "text": text[i:i + 3900],
+            data={"chat_id": chat_id, "text": chunk,
                   "disable_web_page_preview": "true"},
             timeout=20)
         r.raise_for_status()
@@ -369,13 +386,21 @@ def load_json(path, default):
 
 def main():
     dry = "--dry-run" in sys.argv
+    use_existing = "--use-existing-products" in sys.argv or \
+        os.getenv("USE_EXISTING_PRODUCTS", "").lower() in ("1", "true", "yes")
     token, chat_id = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
     if not dry and not (token and chat_id):
         sys.exit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID. "
                  "Add them as GitHub Secrets, or use --dry-run.")
 
-    from catalog import build_catalog
-    products = build_catalog(write_output=not dry)
+    if use_existing:
+        products = load_json(PRODUCTS_FILE, [])
+        if not products:
+            sys.exit(f"No existing catalogue at {PRODUCTS_FILE} to reuse.")
+        print(f"Using existing catalogue ({len(products)} products); skipping discovery.")
+    else:
+        from catalog import build_catalog
+        products = build_catalog(write_output=not dry)
     if not products:
         sys.exit("UCC catalogue discovery returned no products.")
     state = load_json(STATE_FILE, {})

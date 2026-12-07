@@ -1,4 +1,4 @@
-name: UCC All Laptop Price Monitor
+name: UCC Acer Laptop Price Monitor
 
 on:
   push:
@@ -14,7 +14,7 @@ on:
         default: true
 
 concurrency:
-  group: ucc-all-laptop-price-monitor
+  group: ucc-acer-laptop-price-monitor
   cancel-in-progress: false
 
 permissions:
@@ -26,12 +26,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
           cache: pip
@@ -41,14 +41,24 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # Identity cache (title/SKU/specs per product page) makes repeated
+      # competitor scans much cheaper. Prices are always fetched fresh.
+      - name: Restore catalogue identity cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: catalog_cache.json
+          key: catalog-cache-${{ github.run_id }}
+          restore-keys: |
+            catalog-cache-
+
       - name: Run offline regression tests
         run: |
-          python -m py_compile monitor.py catalog.py
+          python -m py_compile monitor.py catalog.py spec_matcher.py
           python tests/test_monitor.py
           python tests/test_catalog.py
           python tests/test_spec_matcher.py
 
-      - name: Discover all UCC laptops and monitor exact-SKU prices
+      - name: Discover UCC Acer laptops and monitor prices
         run: python monitor.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -63,6 +73,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No catalogue or price-state changes."
           else
-            git commit -m "Refresh UCC laptop catalogue and price history [skip ci]"
+            git commit -m "Refresh UCC Acer catalogue and price history [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}"
             git push
           fi

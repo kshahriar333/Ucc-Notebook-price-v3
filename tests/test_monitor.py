@@ -71,5 +71,15 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(r["price"], 85000)
         self.assertEqual(r["sku_status"], "VERIFIED")
 
+    def test_chunk_text_breaks_on_newlines(self):
+        text = "\n".join("line-%03d %s" % (i, "x" * 20) for i in range(300))
+        chunks = monitor.chunk_text(text, limit=500)
+        self.assertTrue(all(len(c) <= 500 for c in chunks))
+        self.assertEqual("\n".join(chunks), text)
+
+    def test_chunk_text_hard_splits_long_line(self):
+        chunks = monitor.chunk_text("x" * 1200, limit=500)
+        self.assertEqual([len(c) for c in chunks], [500, 500, 200])
+
 if __name__=="__main__":
     unittest.main()

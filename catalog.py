@@ -1,5 +1,6 @@
 """Discover UCC Acer laptops and exact-SKU pages from the three Acer categories."""
 import json
+import os
 import re
 import time
 from urllib.parse import urljoin, urlparse, parse_qsl, urlencode, urlunparse
@@ -35,6 +36,35 @@ EXCLUDED_PATHS = (
     "shop-laptop-computer", "all-laptop-acer", "acer-laptop",
 )
 EXACT_EXCLUDED_PATHS = {"acer", "laptops", "acer-brand-laptops"}
+
+# Identity cache: product title/SKU/specs rarely change, prices are always
+# fetched fresh by monitor.py. Caching identities avoids re-inspecting every
+# competitor detail page on every run. Disable with CATALOG_CACHE_TTL_DAYS=0.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CACHE_FILE = os.getenv("CATALOG_CACHE_FILE", os.path.join(BASE_DIR, "catalog_cache.json"))
+CACHE_TTL_SECONDS = float(os.getenv("CATALOG_CACHE_TTL_DAYS", "7")) * 86400
+
+
+def load_cache(path):
+    try:
+        with open(path, encoding="utf-8") as file:
+            data = json.load(file)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_cache(path, cache):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as file:
+        json.dump(cache, file, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def _cache_fresh(entry, ttl_seconds, now=None):
+    if not entry or ttl_seconds <= 0:
+        return False
+    return (time.time() if now is None else now) - entry.get("fetched_at", 0) < ttl_seconds
 
 
 def clean(value):
@@ -174,15 +204,26 @@ def extract_identity(html, url):
     return title, sku, is_acer
 
 
-def product_records(session, urls, site):
+def product_records(session, urls, site, cache=None, ttl_seconds=None):
+    if ttl_seconds is None:
+        ttl_seconds = CACHE_TTL_SECONDS
     records = []
     for index, url in enumerate(urls, 1):
+        cached = cache.get(url) if cache else None
+        if cached and _cache_fresh(cached, ttl_seconds):
+            records.append({"name": cached["name"], "sku": cached.get("sku"),
+                            "identity": cached["identity"], "url": url})
+            continue
         try:
             html = get(session, url)
             title, sku, is_acer = extract_identity(html, url)
             if is_acer:
                 identity = extract_laptop_identity(title, visible_text(html))
-                records.append({"name": title, "sku": sku, "identity": identity.to_dict(), "url": url})
+                record = {"name": title, "sku": sku, "identity": identity.to_dict(), "url": url}
+                records.append(record)
+                if cache is not None:
+                    cache[url] = {"name": title, "sku": sku,
+                                  "identity": record["identity"], "fetched_at": time.time()}
         except Exception as exc:
             print(f"{site} detail skipped: {url} ({type(exc).__name__}: {str(exc)[:100]})")
         if index % 20 == 0:
@@ -231,11 +272,13 @@ def _load_existing_products(path):
     return None
 
 
-def build_catalog(output_file=None, write_output=True):
+def build_catalog(output_file=None, write_output=True, use_cache=True, cache_file=None):
     """Discover the catalogue. ``write_output=False`` (dry runs) returns the
     products without touching products.json at all. The output path honours
     the PRODUCTS_FILE environment variable via monitor.PRODUCTS_FILE."""
     output_file = output_file or PRODUCTS_FILE
+    cache_path = cache_file or CACHE_FILE
+    cache = load_cache(cache_path) if use_cache else None
     with requests.Session() as session:
         session.headers.update(HEADERS)
 
@@ -244,7 +287,7 @@ def build_catalog(output_file=None, write_output=True):
         try:
             ucc_links = discover_listing_products(session, UCC_CATEGORY, "UCC")
             print("UCC listing product links:", len(ucc_links))
-            ucc_records = product_records(session, ucc_links, "UCC")
+            ucc_records = product_records(session, ucc_links, "UCC", cache=cache)
         except Exception as exc:
             # A UCC outage should not lose monitoring entirely: fall back to
             # the last saved catalogue when one exists, and say so loudly.
@@ -281,7 +324,7 @@ def build_catalog(output_file=None, write_output=True):
             try:
                 links = discover_listing_products(session, category, site)
                 print(f"{site} Acer listing product links:", len(links))
-                competitor_index[site] = product_records(session, links, site)
+                competitor_index[site] = product_records(session, links, site, cache=cache)
                 print(f"{site} Acer product details inspected:", len(competitor_index[site]))
             except requests.HTTPError as exc:
                 # Some retailers block automated category requests (e.g. HTTP 403).
@@ -307,6 +350,9 @@ def build_catalog(output_file=None, write_output=True):
         with open(output_file, "w", encoding="utf-8") as file:
             json.dump(products, file, ensure_ascii=False, indent=2)
         print("Saved Acer-only catalogue:", len(products), "->", output_file)
+        if cache is not None:
+            save_cache(cache_path, cache)
+            print(f"Saved identity cache: {len(cache)} entries -> {cache_path}")
     else:
         print("Dry run: catalogue built in memory, products file not written.")
     return products
