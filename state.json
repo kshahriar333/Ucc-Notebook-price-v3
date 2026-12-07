@@ -39,7 +39,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 24,
+      "fails": 25,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -68,7 +68,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 24,
+      "fails": 25,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -135,10 +135,11 @@
       "status": "OK"
     },
     "Techland": {
-      "alerted": true,
-      "fails": 24,
-      "sku_status": "UNVERIFIED",
-      "status": "NO_MATCH"
+      "alerted": false,
+      "fails": 0,
+      "price": 81900,
+      "sku_status": "MANUAL_SPEC_MATCH",
+      "status": "OK"
     },
     "UCC": {
       "alerted": false,

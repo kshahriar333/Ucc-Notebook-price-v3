@@ -186,13 +186,13 @@
       "UCC": "https://www.ucc.com.bd/acer-aspire-3-a325-53-i5-1334u-un34ysi024-laptop",
       "Ryans": "https://www.ryans.com/acer-aspire-3-a325-53-i5-intel-core-i5-1334u-pure-silver-laptop",
       "Star Tech": "https://www.startech.com.bd/acer-aspire-3-a325-53-i5-laptop",
-      "Techland": ""
+      "Techland": "https://www.techlandbd.com/acer-aspire-3-a325-53-i5-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
       "Ryans": "EXACT_SKU",
       "Star Tech": "EXACT_SKU",
-      "Techland": "NO_MATCH"
+      "Techland": "MANUAL_SPEC_MATCH"
     }
   },
   {
