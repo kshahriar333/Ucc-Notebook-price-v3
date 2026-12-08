@@ -524,6 +524,10 @@ def main():
         "provider": os.getenv("WHATSAPP_PROVIDER") or None,
     }
     from whatsapp_sender import is_configured as whatsapp_configured, send_whatsapp
+    if whatsapp_phone:
+        import hashlib
+        fingerprint = hashlib.sha256(whatsapp_sender.normalize_phone(whatsapp_phone).encode()).hexdigest()[:8]
+        print(f"WhatsApp recipient configured (sha256 fingerprint: {fingerprint})")
     whatsapp_on = whatsapp_configured(whatsapp_phone, enabled=whatsapp_enabled, **{
         k: whatsapp_cfg[k] for k in ("apikey", "textmebot_apikey", "meta_token",
                                      "phone_number_id", "provider")})
