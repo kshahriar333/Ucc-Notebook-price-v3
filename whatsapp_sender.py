@@ -92,6 +92,12 @@ def _gateway_error(provider, response):
     if response.status_code != 200 or "key is wrong" in lowered or "invalid api key" in lowered:
         detail = re.sub(r"\s+", " ", body).strip()[:200]
         raise RuntimeError(f"{provider} HTTP {response.status_code}: {detail}")
+    # Some gateways return HTTP 200 with an error in the body (e.g. TextMeBot
+    # "ERROR: ... not allowed / invalid recipient"). Treat those as failures
+    # so the bot never reports "sent" when delivery was refused.
+    if "error" in lowered[:400]:
+        detail = re.sub(r"\s+", " ", body).strip()[:200]
+        raise RuntimeError(f"{provider} refused message: {detail}")
 
 
 def _rate_limited(provider, response):
@@ -107,11 +113,10 @@ def _send_with_retry(label, sender, session, timeout):
         response = sender()
         if not _rate_limited(label, response):
             _gateway_error(label, response)
-            return
+            return response
         sleep(6)
-    if attempt == 3:
-        _gateway_error(label, response)
-        return
+    _gateway_error(label, response)
+    return response
 
 
 def _send_callmebot(session, phone, apikey, chunks, timeout):
@@ -124,10 +129,15 @@ def _send_callmebot(session, phone, apikey, chunks, timeout):
 
 def _send_textmebot(session, phone, apikey, chunks, timeout):
     for chunk in chunks:
-        _send_with_retry("TextMeBot", lambda: session.get(
+        response = _send_with_retry("TextMeBot", lambda: session.get(
             TEXTMEBOT_URL,
             params={"recipient": phone, "apikey": str(apikey).strip(), "text": chunk},
             timeout=timeout), session, timeout)
+        # Log the gateway's reply with the key redacted, so a real run shows
+        # whether it was queued, refused, or pending number verification.
+        body = re.sub(r"[A-Za-z0-9]{8,}", "***", getattr(response, "text", "") or "")
+        print(f"TextMeBot reply: {re.sub(chr(10), ' ', body).strip()[:180]}")
+        return response
 
 
 def _send_meta(session, phone, token, phone_number_id, api_version, chunks, timeout):
