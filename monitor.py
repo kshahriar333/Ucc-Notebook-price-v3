@@ -590,13 +590,15 @@ def main():
     whatsapp_limit = int(os.getenv("WHATSAPP_MAX_MESSAGES", "1") or 0)
     whatsapp_failed = 0
     whatsapp_sent = 0
+    whatsapp_attempts = 0
     for m in messages:
         if dry:
             print(m, "\n" + "-" * 40)
         else:
             if telegram_on:
                 send_telegram(m, token, chat_id)   # if this fails, state is NOT saved
-            if whatsapp_on and (whatsapp_limit <= 0 or whatsapp_sent < whatsapp_limit):
+            if whatsapp_on and (whatsapp_limit <= 0 or whatsapp_attempts < whatsapp_limit):
+                whatsapp_attempts += 1
                 try:
                     send_whatsapp(m, whatsapp_phone, session=None, **whatsapp_cfg)
                     whatsapp_sent += 1
