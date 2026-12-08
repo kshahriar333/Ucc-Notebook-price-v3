@@ -578,16 +578,24 @@ def main():
     else:
         new_state["_meta"] = meta
 
+    # WhatsApp delivery budget: send the first message (the baseline/full
+    # report or the first alert) only. This keeps third-party gateways with
+    # strict rate limits (e.g. TextMeBot 1 msg/5s) well within their limits;
+    # Telegram still receives every message. Force a full run with
+    # FORCE_REPORT=1 to get a WhatsApp price summary.
+    whatsapp_limit = int(os.getenv("WHATSAPP_MAX_MESSAGES", "1") or 0)
     whatsapp_failed = 0
+    whatsapp_sent = 0
     for m in messages:
         if dry:
             print(m, "\n" + "-" * 40)
         else:
             if telegram_on:
                 send_telegram(m, token, chat_id)   # if this fails, state is NOT saved
-            if whatsapp_on:
+            if whatsapp_on and (whatsapp_limit <= 0 or whatsapp_sent < whatsapp_limit):
                 try:
                     send_whatsapp(m, whatsapp_phone, session=None, **whatsapp_cfg)
+                    whatsapp_sent += 1
                 except Exception as exc:
                     # Best effort when Telegram also delivered: a flaky free
                     # WhatsApp gateway must not lose the alert/state. When
@@ -598,8 +606,8 @@ def main():
                         raise
     print(f"Done. Messages: {len(messages)}")
     if whatsapp_on and not dry:
-        print(f"WhatsApp: {len(messages) - whatsapp_failed} sent, {whatsapp_failed} failed "
-              f"(provider={whatsapp_cfg['provider'] or 'auto'})")
+        print(f"WhatsApp: {whatsapp_sent} sent, {whatsapp_failed} failed "
+              f"(provider={whatsapp_cfg['provider'] or 'auto'}, limit={whatsapp_limit or 'all'})")
 
     if report_path:
         write_price_report(report_path, products, new_state, now)

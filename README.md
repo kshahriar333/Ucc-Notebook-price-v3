@@ -93,7 +93,11 @@ Telegram and WhatsApp can be combined or either used alone
 best-effort: if Telegram is configured, a WhatsApp failure is logged as a
 warning and does not block saving state; if WhatsApp is the only channel,
 its failure blocks saving exactly like Telegram. Messages are chunked under
-WhatsApp's 4096-character limit. Never commit API keys/tokens.
+WhatsApp's 4096-character limit. To protect rate-limited gateways, only the
+first message of each run goes to WhatsApp (`WHATSAPP_MAX_MESSAGES=1` by
+default; Telegram still gets every message); set `WHATSAPP_MAX_MESSAGES=0`
+to send all. Throttled sends retry with a 6-second backoff. Never commit API
+keys/tokens.
 
 ## Configuration
 
@@ -105,6 +109,7 @@ Real environment variables only — a `.env` *file* is not read. See
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | — | Telegram channel (with WhatsApp below, at least one channel required) |
 | `WHATSAPP_PHONE` + one provider key | — | WhatsApp channel: `WHATSAPP_TOKEN`+`WHATSAPP_PHONE_NUMBER_ID` (Meta), `TEXTMEBOT_APIKEY`, or `CALLMEBOT_APIKEY` |
 | `WHATSAPP_PROVIDER`, `WHATSAPP_API_VERSION` | auto, `v22.0` | Force provider / Meta Graph API version |
+| `WHATSAPP_MAX_MESSAGES` | `1` | Messages per run to WhatsApp (`0` = all); protects rate limits |
 | `WHATSAPP_ENABLED` | on when configured | `0` disables WhatsApp |
 | `FORCE_REPORT` | off | `1` = full report this run |
 | `PRICE_ALERT_MIN_PCT` | `0` (any change) | Only alert moves ≥ this % (stored price still updates, so slow drift alerts once a single move crosses the threshold) |

@@ -1,9 +1,20 @@
 import os
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import whatsapp_sender
+from whatsapp_sender import send_whatsapp as _real_send
+
+# Avoid real 6-second waits while testing the rate-limit retry.
+def _instant_sleep(_):
+    pass
+
+
+def send_whatsapp(*args, **kwargs):
+    with patch.object(whatsapp_sender, "sleep", _instant_sleep):
+        return _real_send(*args, **kwargs)
 
 
 class FakeResp:
@@ -19,17 +30,22 @@ class FakeResp:
 
 
 class FakeSession:
-    def __init__(self, resp=None):
+    def __init__(self, resp=None, responses=None):
         self.resp = resp or FakeResp()
+        self.responses = responses
         self.calls = []
         self.posts = []
 
     def get(self, url, params=None, timeout=None):
         self.calls.append((url, params))
+        if self.responses is not None:
+            return self.responses.pop(0)
         return self.resp
 
     def post(self, url, json=None, headers=None, timeout=None):
         self.posts.append((url, json, headers))
+        if self.responses is not None:
+            return self.responses.pop(0)
         return self.resp
 
 
@@ -122,6 +138,23 @@ class WhatsAppSenderTests(unittest.TestCase):
             "8801712345678", meta_token="t"))
         self.assertFalse(whatsapp_sender.is_configured(
             "8801712345678", apikey="cm", provider="meta"))
+
+    def test_textmebot_rate_limit_is_retried(self):
+        throttled = FakeResp(403, "<p><b>ERROR: limit of 1 messages per 5 seconds. Please add a delay between messages sent.</p></b>")
+        sess = FakeSession(responses=[throttled, throttled, FakeResp()])
+        with patch.object(whatsapp_sender, "sleep", side_effect=_instant_sleep) as sleeper:
+            _real_send("hi", "8801712345678", textmebot_apikey="tm123", session=sess)
+        # 2 throttled responses -> two backoff waits before the success.
+        self.assertEqual(len(sess.calls), 3)
+        self.assertEqual(sleeper.call_count, 2)
+
+    def test_textmebot_persistent_rate_limit_raises(self):
+        throttled = FakeResp(403, "<b>limit of 1 messages per 5 seconds</b>")
+        sess = FakeSession(responses=[throttled] * 4)
+        with patch.object(whatsapp_sender, "sleep", _instant_sleep):
+            with self.assertRaises(RuntimeError):
+                send_whatsapp("hi", "8801712345678", textmebot_apikey="tm123", session=sess)
+        self.assertEqual(len(sess.calls), 4)
 
 
 if __name__ == "__main__":

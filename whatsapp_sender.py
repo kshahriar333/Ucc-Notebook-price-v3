@@ -27,8 +27,11 @@ Telegram is also configured.
 """
 import json
 import re
+import time
 
 import requests
+
+sleep = time.sleep  # patchable seam for tests: whatsapp_sender.sleep(...)
 
 CALLMEBOT_URL = "https://api.callmebot.com/whatsapp.php"
 TEXTMEBOT_URL = "https://api.textmebot.com/send.php"
@@ -91,38 +94,48 @@ def _gateway_error(provider, response):
         raise RuntimeError(f"{provider} HTTP {response.status_code}: {detail}")
 
 
+def _rate_limited(provider, response):
+    """True when the gateway is throttling us (e.g. TextMeBot's 1 msg/5s)."""
+    body = getattr(response, "text", "") or ""
+    lowered = body.lower()
+    return response.status_code == 429 or "limit of" in lowered or "add a delay" in lowered
+
+
+def _send_with_retry(label, sender, session, timeout):
+    """Send one chunk; on throttling wait 6s and retry up to 3 times."""
+    for attempt in range(4):
+        response = sender()
+        if not _rate_limited(label, response):
+            _gateway_error(label, response)
+            return
+        sleep(6)
+    if attempt == 3:
+        _gateway_error(label, response)
+        return
+
+
 def _send_callmebot(session, phone, apikey, chunks, timeout):
     for chunk in chunks:
-        response = session.get(
+        _send_with_retry("CallMeBot", lambda: session.get(
             CALLMEBOT_URL,
             params={"phone": phone, "text": chunk, "apikey": str(apikey).strip()},
-            timeout=timeout,
-        )
-        _gateway_error("CallMeBot", response)
+            timeout=timeout), session, timeout)
 
 
 def _send_textmebot(session, phone, apikey, chunks, timeout):
     for chunk in chunks:
-        response = session.get(
+        _send_with_retry("TextMeBot", lambda: session.get(
             TEXTMEBOT_URL,
             params={"recipient": phone, "apikey": str(apikey).strip(), "text": chunk},
-            timeout=timeout,
-        )
-        _gateway_error("TextMeBot", response)
+            timeout=timeout), session, timeout)
 
 
 def _send_meta(session, phone, token, phone_number_id, api_version, chunks, timeout):
     url = f"{META_GRAPH_BASE}/{api_version}/{phone_number_id}/messages"
     headers = {"Authorization": f"Bearer {str(token).strip()}",
                "Content-Type": "application/json"}
-    for chunk in chunks:
-        payload = {
-            "messaging_product": "whatsapp",
-            "recipient_type": "individual",
-            "to": phone,
-            "type": "text",
-            "text": {"body": chunk},
-        }
+
+    def send_payload(payload):
         response = session.post(url, json=payload, headers=headers, timeout=timeout)
         body = getattr(response, "text", "") or ""
         ok = response.status_code == 200
@@ -135,9 +148,23 @@ def _send_meta(session, phone, token, phone_number_id, api_version, chunks, time
                 except Exception:
                     data = {}
             ok = bool((data or {}).get("messages"))
-        if not ok:
-            detail = re.sub(r"\s+", " ", body).strip()[:200]
-            raise RuntimeError(f"Meta WhatsApp HTTP {response.status_code}: {detail}")
+        # Present a synthetic status so _send_with_retry also sees Meta
+        # failures (incl. throttling) in the response text.
+        response.status_code = 200 if ok else (429 if _rate_limited("Meta", response) else 400)
+        return response
+
+    for chunk in chunks:
+        payload = {
+            "messaging_product": "whatsapp",
+            "recipient_type": "individual",
+            "to": phone,
+            "type": "text",
+            "text": {"body": chunk},
+        }
+        _send_with_retry("Meta WhatsApp", lambda: send_payload(payload), session, timeout)
+        # Meta also enforces a messaging rate limit (80 msg/s at the low
+        # tier); a short pause keeps us well below it.
+        time.sleep(0.3)
 
 
 def send_whatsapp(text, phone, apikey=None, textmebot_apikey=None, meta_token=None,
