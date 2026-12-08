@@ -278,203 +278,243 @@
 {"ts": "2026-12-08T03:50:24.641148+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
 {"ts": "2026-12-08T03:50:24.641148+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
 {"ts": "2026-12-08T03:50:24.641148+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
 {"ts": "2026-12-08T14:49:00.025113+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Ryans", "price": 108400, "status": "OK"}
 {"ts": "2026-12-08T14:49:00.025113+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Star Tech", "price": 115000, "status": "OK"}
 {"ts": "2026-12-08T14:49:00.025113+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Techland", "price": 107990, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
-{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
 {"ts": "2026-12-08T14:49:00.025113+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Ryans", "price": 279900, "status": "OK"}
 {"ts": "2026-12-08T14:49:00.025113+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
 {"ts": "2026-12-08T14:49:00.025113+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Techland", "price": 279900, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T14:49:00.025113+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
 {"ts": "2026-12-08T15:36:58.541145+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Ryans", "price": 108400, "status": "OK"}
 {"ts": "2026-12-08T15:36:58.541145+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Star Tech", "price": 115000, "status": "OK"}
 {"ts": "2026-12-08T15:36:58.541145+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Techland", "price": 107990, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
-{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
 {"ts": "2026-12-08T15:36:58.541145+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Ryans", "price": 279900, "status": "OK"}
 {"ts": "2026-12-08T15:36:58.541145+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
 {"ts": "2026-12-08T15:36:58.541145+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Techland", "price": 279900, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:36:58.541145+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
 {"ts": "2026-12-08T15:53:27.470615+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Ryans", "price": 108400, "status": "OK"}
 {"ts": "2026-12-08T15:53:27.470615+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Star Tech", "price": 115000, "status": "OK"}
 {"ts": "2026-12-08T15:53:27.470615+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Techland", "price": 107990, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
-{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
 {"ts": "2026-12-08T15:53:27.470615+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Ryans", "price": 279900, "status": "OK"}
 {"ts": "2026-12-08T15:53:27.470615+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
 {"ts": "2026-12-08T15:53:27.470615+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Techland", "price": 279900, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T15:53:27.470615+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
 {"ts": "2026-12-08T23:02:19.755564+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Ryans", "price": 108400, "status": "OK"}
 {"ts": "2026-12-08T23:02:19.755564+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Star Tech", "price": 115000, "status": "OK"}
 {"ts": "2026-12-08T23:02:19.755564+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Techland", "price": 107990, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
-{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
 {"ts": "2026-12-08T23:02:19.755564+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Ryans", "price": 279900, "status": "OK"}
 {"ts": "2026-12-08T23:02:19.755564+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
 {"ts": "2026-12-08T23:02:19.755564+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Techland", "price": 279900, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:02:19.755564+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
 {"ts": "2026-12-08T23:16:33.105018+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Ryans", "price": 108400, "status": "OK"}
 {"ts": "2026-12-08T23:16:33.105018+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Star Tech", "price": 115000, "status": "OK"}
 {"ts": "2026-12-08T23:16:33.105018+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Techland", "price": 107990, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
-{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
 {"ts": "2026-12-08T23:16:33.105018+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Ryans", "price": 279900, "status": "OK"}
 {"ts": "2026-12-08T23:16:33.105018+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
 {"ts": "2026-12-08T23:16:33.105018+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Techland", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:16:33.105018+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Ryans", "price": 108400, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Star Tech", "price": 115000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Techland", "price": 107990, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "A71579G", "sku": "A715-79G", "site": "UCC", "price": 109900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Ryans", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Techland", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "UCC", "price": 279900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Techland", "price": 87000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "UCC", "price": 88000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Ryans", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Star Tech", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "Techland", "price": 66500, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34RSI01X", "sku": "UN.34RSI.01X", "site": "UCC", "price": 67900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 79900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Star Tech", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Techland", "price": 76990, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "UCC", "price": 81900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Star Tech", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Techland", "price": 70000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "UCC", "price": 71900, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Star Tech", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Techland", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "UCC", "price": 85000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Star Tech", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "UCC", "price": 64500, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Star Tech", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Techland", "price": 75990, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "UCC", "price": 77500, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Ryans", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Star Tech", "price": 59000, "status": "OK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "Techland", "price": null, "status": "OUT_OF_STOCK"}
+{"ts": "2026-12-08T23:24:33.731216+06:00", "id": "UN37GSI007", "sku": "UN.37GSI.007", "site": "UCC", "price": 59000, "status": "OK"}
