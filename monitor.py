@@ -513,14 +513,25 @@ def main():
         os.getenv("USE_EXISTING_PRODUCTS", "").lower() in ("1", "true", "yes")
     token, chat_id = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
     telegram_on = bool(token and chat_id)
-    whatsapp_phone, whatsapp_key = os.getenv("WHATSAPP_PHONE"), os.getenv("CALLMEBOT_APIKEY")
+    whatsapp_phone = os.getenv("WHATSAPP_PHONE")
     whatsapp_enabled = os.getenv("WHATSAPP_ENABLED", "1").lower() not in ("0", "false", "no")
+    whatsapp_cfg = {
+        "apikey": os.getenv("CALLMEBOT_APIKEY"),
+        "textmebot_apikey": os.getenv("TEXTMEBOT_APIKEY"),
+        "meta_token": os.getenv("WHATSAPP_TOKEN"),
+        "phone_number_id": os.getenv("WHATSAPP_PHONE_NUMBER_ID"),
+        "api_version": os.getenv("WHATSAPP_API_VERSION", "v22.0"),
+        "provider": os.getenv("WHATSAPP_PROVIDER") or None,
+    }
     from whatsapp_sender import is_configured as whatsapp_configured, send_whatsapp
-    whatsapp_on = whatsapp_configured(whatsapp_phone, whatsapp_key, whatsapp_enabled)
+    whatsapp_on = whatsapp_configured(whatsapp_phone, enabled=whatsapp_enabled, **{
+        k: whatsapp_cfg[k] for k in ("apikey", "textmebot_apikey", "meta_token",
+                                     "phone_number_id", "provider")})
     if not dry and not (telegram_on or whatsapp_on):
         sys.exit("No alert channel configured. Set TELEGRAM_BOT_TOKEN + "
-                 "TELEGRAM_CHAT_ID and/or WHATSAPP_PHONE + CALLMEBOT_APIKEY "
-                 "(GitHub Secrets), or use --dry-run.")
+                 "TELEGRAM_CHAT_ID and/or a WhatsApp provider (WHATSAPP_PHONE + "
+                 "WHATSAPP_TOKEN/WHATSAPP_PHONE_NUMBER_ID, TEXTMEBOT_APIKEY, or "
+                 "CALLMEBOT_APIKEY) as GitHub Secrets, or use --dry-run.")
 
     if use_existing:
         products = load_json(PRODUCTS_FILE, [])
@@ -576,7 +587,7 @@ def main():
                 send_telegram(m, token, chat_id)   # if this fails, state is NOT saved
             if whatsapp_on:
                 try:
-                    send_whatsapp(m, whatsapp_phone, whatsapp_key)
+                    send_whatsapp(m, whatsapp_phone, session=None, **whatsapp_cfg)
                 except Exception as exc:
                     # Best effort when Telegram also delivered: a flaky free
                     # WhatsApp gateway must not lose the alert/state. When
@@ -587,7 +598,8 @@ def main():
                         raise
     print(f"Done. Messages: {len(messages)}")
     if whatsapp_on and not dry:
-        print(f"WhatsApp (CallMeBot): {len(messages) - whatsapp_failed} sent, {whatsapp_failed} failed")
+        print(f"WhatsApp: {len(messages) - whatsapp_failed} sent, {whatsapp_failed} failed "
+              f"(provider={whatsapp_cfg['provider'] or 'auto'})")
 
     if report_path:
         write_price_report(report_path, products, new_state, now)

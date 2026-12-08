@@ -7,18 +7,29 @@ import whatsapp_sender
 
 
 class FakeResp:
-    def __init__(self, status=200, text="<p>Message queued.</p>"):
+    def __init__(self, status=200, text="<p>Message queued.</p>", data=None):
         self.status_code = status
         self.text = text
+        self._data = data
+
+    def json(self):
+        if self._data is None:
+            raise ValueError("not json")
+        return self._data
 
 
 class FakeSession:
     def __init__(self, resp=None):
         self.resp = resp or FakeResp()
         self.calls = []
+        self.posts = []
 
     def get(self, url, params=None, timeout=None):
         self.calls.append((url, params))
+        return self.resp
+
+    def post(self, url, json=None, headers=None, timeout=None):
+        self.posts.append((url, json, headers))
         return self.resp
 
 
@@ -39,7 +50,7 @@ class WhatsAppSenderTests(unittest.TestCase):
         whatsapp_sender.send_whatsapp("Price drop!", "+880 1712-345678", "secretkey", session=sess)
         self.assertEqual(len(sess.calls), 1)
         url, params = sess.calls[0]
-        self.assertEqual(url, whatsapp_sender.API_URL)
+        self.assertEqual(url, whatsapp_sender.CALLMEBOT_URL)
         self.assertEqual(params["phone"], "8801712345678")
         self.assertEqual(params["text"], "Price drop!")
         self.assertEqual(params["apikey"], "secretkey")
@@ -66,6 +77,51 @@ class WhatsAppSenderTests(unittest.TestCase):
     def test_send_missing_config_raises(self):
         with self.assertRaises(ValueError):
             whatsapp_sender.send_whatsapp("hi", "", "", session=FakeSession())
+
+
+    def test_textmebot_send_params(self):
+        sess = FakeSession()
+        whatsapp_sender.send_whatsapp("hello", "+8801712345678", textmebot_apikey="tm123", session=sess)
+        url, params = sess.calls[0]
+        self.assertEqual(url, whatsapp_sender.TEXTMEBOT_URL)
+        self.assertEqual(params["recipient"], "8801712345678")
+        self.assertEqual(params["apikey"], "tm123")
+        self.assertEqual(params["text"], "hello")
+
+    def test_meta_send_success(self):
+        resp = FakeResp(200, '{"messages":[{"id":"wamid.1"}]}', data={"messages": [{"id": "wamid.1"}]})
+        sess = FakeSession(resp)
+        whatsapp_sender.send_whatsapp("Price drop!", "+8801712345678",
+                                      meta_token="tok123", phone_number_id="999888", session=sess)
+        url, payload, headers = sess.posts[0]
+        self.assertTrue(url.endswith("/v22.0/999888/messages"))
+        self.assertEqual(headers["Authorization"], "Bearer tok123")
+        self.assertEqual(payload["to"], "8801712345678")
+        self.assertEqual(payload["type"], "text")
+        self.assertEqual(payload["text"]["body"], "Price drop!")
+
+    def test_meta_error_raises(self):
+        resp = FakeResp(401, '{"error":{"message":"bad token"}}', data={"error": {"message": "bad token"}})
+        sess = FakeSession(resp)
+        with self.assertRaises(RuntimeError):
+            whatsapp_sender.send_whatsapp("hi", "8801712345678",
+                                          meta_token="bad", phone_number_id="1", session=sess)
+
+    def test_meta_preferred_over_callmebot(self):
+        resp = FakeResp(200, '{"messages":[{"id":"x"}]}', data={"messages": [{"id": "x"}]})
+        sess = FakeSession(resp)
+        whatsapp_sender.send_whatsapp("hi", "8801712345678", apikey="cmkey",
+                                      meta_token="tok", phone_number_id="42", session=sess)
+        self.assertEqual(len(sess.posts), 1)
+        self.assertEqual(sess.calls, [])
+
+    def test_is_configured_meta_and_forced_provider(self):
+        self.assertTrue(whatsapp_sender.is_configured(
+            "8801712345678", meta_token="t", phone_number_id="42"))
+        self.assertFalse(whatsapp_sender.is_configured(
+            "8801712345678", meta_token="t"))
+        self.assertFalse(whatsapp_sender.is_configured(
+            "8801712345678", apikey="cm", provider="meta"))
 
 
 if __name__ == "__main__":

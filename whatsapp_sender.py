@@ -1,28 +1,40 @@
-"""Free WhatsApp alerts via CallMeBot (personal use only).
+"""Free/low-cost WhatsApp alerts. Three providers, auto-detected:
 
-Setup (one-time, on the phone that should receive alerts):
-  1. Open https://www.callmebot.com/blog/free-api-whatsapp-messages/ and note
-     the *current* bot number (it changes; the site shows the live one).
-  2. Save it as a contact and WhatsApp it: I allow callmebot to send me messages
-  3. The bot replies with your API key.
+1. Meta WhatsApp Cloud API (official; free test setup)
+   Env: WHATSAPP_TOKEN + WHATSAPP_PHONE_NUMBER_ID (+ WHATSAPP_API_VERSION,
+   default v22.0 — use the version shown in your Meta app dashboard).
+   Test recipients can be messaged directly; production numbers need an
+   approved template for business-initiated messages outside the 24h window.
+2. TextMeBot (same maker as CallMeBot; 2-day free demo, then $1/mo for
+   sending to yourself) — Env: TEXTMEBOT_APIKEY
+   Setup: request a key at textmebot.com (sent by email), add your number
+   and link your WhatsApp via the emailed links.
+3. CallMeBot free API (personal use; bot slots are often full — check
+   callmebot.com for the current number) — Env: CALLMEBOT_APIKEY
+   Setup: WhatsApp the bot number "I allow callmebot to send me messages"
+   and it replies with your key.
 
-Configure the monitor with environment variables:
-  WHATSAPP_PHONE    your number in international format, e.g. +8801XXXXXXXXX
-  CALLMEBOT_APIKEY  the key from step 3  (keep it in GitHub Secrets)
-  WHATSAPP_ENABLED  set to 0/false/no to disable even when configured
+Common env:
+  WHATSAPP_PHONE     recipient number, international format e.g. +8801XXXXXXXXX
+  WHATSAPP_PROVIDER  optional force: meta | textmebot | callmebot
+  WHATSAPP_ENABLED   0/false/no disables even when configured
 
-Without these, this module is simply not used and Telegram-only behaviour
-is unchanged. CallMeBot is a third-party free gateway: messages go only to
-your own number, delivery can be queued/delayed, and reliability is best
-effort — which is why monitor.py treats WhatsApp failures as warnings when
+Priority when several are configured: meta > textmebot > callmebot
+(override with WHATSAPP_PROVIDER). With no provider configured this module
+is unused and Telegram-only behaviour is unchanged. Third-party gateways
+are best-effort — monitor.py treats their failures as warnings when
 Telegram is also configured.
 """
+import json
 import re
 
 import requests
 
-API_URL = "https://api.callmebot.com/whatsapp.php"
+CALLMEBOT_URL = "https://api.callmebot.com/whatsapp.php"
+TEXTMEBOT_URL = "https://api.textmebot.com/send.php"
+META_GRAPH_BASE = "https://graph.facebook.com"
 MESSAGE_LIMIT = 3900  # WhatsApp allows 4096 chars; keep the same margin as Telegram chunking
+PROVIDERS = ("meta", "textmebot", "callmebot")
 
 
 def normalize_phone(value):
@@ -33,8 +45,26 @@ def normalize_phone(value):
     return digits
 
 
-def is_configured(phone, apikey, enabled=True):
-    return bool(enabled) and bool(normalize_phone(phone)) and bool(str(apikey or "").strip())
+def resolve_provider(apikey=None, textmebot_apikey=None, meta_token=None,
+                     phone_number_id=None, provider=None):
+    configured = {
+        "meta": bool(str(meta_token or "").strip() and str(phone_number_id or "").strip()),
+        "textmebot": bool(str(textmebot_apikey or "").strip()),
+        "callmebot": bool(str(apikey or "").strip()),
+    }
+    if provider:
+        provider = str(provider).strip().lower()
+        return provider if configured.get(provider) else None
+    for name in PROVIDERS:
+        if configured[name]:
+            return name
+    return None
+
+
+def is_configured(phone, apikey=None, textmebot_apikey=None, meta_token=None,
+                  phone_number_id=None, enabled=True, provider=None):
+    return bool(enabled) and bool(normalize_phone(phone)) and bool(
+        resolve_provider(apikey, textmebot_apikey, meta_token, phone_number_id, provider))
 
 
 def chunk_message(text, limit=MESSAGE_LIMIT):
@@ -53,25 +83,83 @@ def chunk_message(text, limit=MESSAGE_LIMIT):
     return chunks
 
 
-def send_whatsapp(text, phone, apikey, session=None, timeout=20):
-    """Send one message (chunked if needed) via the CallMeBot free API."""
+def _gateway_error(provider, response):
+    body = getattr(response, "text", "") or ""
+    lowered = body.lower()
+    if response.status_code != 200 or "key is wrong" in lowered or "invalid api key" in lowered:
+        detail = re.sub(r"\s+", " ", body).strip()[:200]
+        raise RuntimeError(f"{provider} HTTP {response.status_code}: {detail}")
+
+
+def _send_callmebot(session, phone, apikey, chunks, timeout):
+    for chunk in chunks:
+        response = session.get(
+            CALLMEBOT_URL,
+            params={"phone": phone, "text": chunk, "apikey": str(apikey).strip()},
+            timeout=timeout,
+        )
+        _gateway_error("CallMeBot", response)
+
+
+def _send_textmebot(session, phone, apikey, chunks, timeout):
+    for chunk in chunks:
+        response = session.get(
+            TEXTMEBOT_URL,
+            params={"recipient": phone, "apikey": str(apikey).strip(), "text": chunk},
+            timeout=timeout,
+        )
+        _gateway_error("TextMeBot", response)
+
+
+def _send_meta(session, phone, token, phone_number_id, api_version, chunks, timeout):
+    url = f"{META_GRAPH_BASE}/{api_version}/{phone_number_id}/messages"
+    headers = {"Authorization": f"Bearer {str(token).strip()}",
+               "Content-Type": "application/json"}
+    for chunk in chunks:
+        payload = {
+            "messaging_product": "whatsapp",
+            "recipient_type": "individual",
+            "to": phone,
+            "type": "text",
+            "text": {"body": chunk},
+        }
+        response = session.post(url, json=payload, headers=headers, timeout=timeout)
+        body = getattr(response, "text", "") or ""
+        ok = response.status_code == 200
+        if ok:
+            try:
+                data = response.json()
+            except Exception:
+                try:
+                    data = json.loads(body)
+                except Exception:
+                    data = {}
+            ok = bool((data or {}).get("messages"))
+        if not ok:
+            detail = re.sub(r"\s+", " ", body).strip()[:200]
+            raise RuntimeError(f"Meta WhatsApp HTTP {response.status_code}: {detail}")
+
+
+def send_whatsapp(text, phone, apikey=None, textmebot_apikey=None, meta_token=None,
+                  phone_number_id=None, api_version="v22.0", provider=None,
+                  session=None, timeout=20):
+    """Send one message (chunked if needed) via the configured provider."""
     phone = normalize_phone(phone)
-    if not phone or not str(apikey or "").strip():
-        raise ValueError("WHATSAPP_PHONE and CALLMEBOT_APIKEY must both be set")
+    chosen = resolve_provider(apikey, textmebot_apikey, meta_token, phone_number_id, provider)
+    if not phone or not chosen:
+        raise ValueError(
+            "No WhatsApp provider configured: set WHATSAPP_TOKEN + "
+            "WHATSAPP_PHONE_NUMBER_ID (meta), TEXTMEBOT_APIKEY, or CALLMEBOT_APIKEY")
+    chunks = chunk_message(text)
     own_session = session is None
     session = session or requests.Session()
     try:
-        for chunk in chunk_message(text):
-            response = session.get(
-                API_URL,
-                params={"phone": phone, "text": chunk, "apikey": str(apikey).strip()},
-                timeout=timeout,
-            )
-            body = getattr(response, "text", "") or ""
-            lowered = body.lower()
-            if response.status_code != 200 or "key is wrong" in lowered or "invalid api key" in lowered:
-                detail = re.sub(r"\s+", " ", body).strip()[:200]
-                raise RuntimeError(f"CallMeBot HTTP {response.status_code}: {detail}")
+        if chosen == "meta":
+            _send_meta(session, phone, meta_token, phone_number_id, api_version, chunks, timeout)
+        elif chosen == "textmebot":
+            _send_textmebot(session, phone, textmebot_apikey, chunks, timeout)
+        else:
+            _send_callmebot(session, phone, apikey, chunks, timeout)
     finally:
         if own_session:
             session.close()

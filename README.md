@@ -61,26 +61,39 @@ The first successful run sends one Telegram baseline summary even if an
 older `state.json` already exists (tracked via `_meta.baseline_sent`).
 Unmatched products are reported as not found/unverified.
 
-## WhatsApp alerts (free, optional)
+## WhatsApp alerts (optional, three providers)
 
-Alerts can also be sent to your own WhatsApp number for free via the
-[CallMeBot](https://www.callmebot.com/blog/free-api-whatsapp-messages/) API
-(`whatsapp_sender.py`). One-time setup:
+Alerts can also go to your WhatsApp number (`whatsapp_sender.py`). Pick any
+one provider (auto-detected: meta > textmebot > callmebot, or force with
+`WHATSAPP_PROVIDER`):
 
-1. Note the **current** bot number shown on that page (it changes; if slots
-   are full, check back later).
-2. Save it as a contact and WhatsApp it: `I allow callmebot to send me messages`
-3. The bot replies with your API key. Test it in a browser:
-   `https://api.callmebot.com/whatsapp.php?phone=8801XXXXXXXXX&text=Test&apikey=YOUR_KEY`
-4. Put `WHATSAPP_PHONE` (international format) and `CALLMEBOT_APIKEY` in the
-   environment / GitHub Secrets. Never commit the key.
+**a) Meta WhatsApp Cloud API — official, free test setup**
+1. Create an app at developers.facebook.com and add the **WhatsApp** product.
+2. In WhatsApp → API Setup, copy the test **Phone number ID** and temporary
+   token; add your own number under *To* and verify it by OTP.
+3. For a permanent token: Business Settings → System Users → create an admin
+   system user → generate a token with `whatsapp_business_messaging`.
+4. Secrets: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_PHONE`
+   (recipient; `WHATSAPP_API_VERSION` defaults to `v22.0` — use the version
+   shown in your dashboard). Test recipients work with plain text; a
+   production number needs an approved template for business-initiated
+   messages outside WhatsApp's 24-hour window.
 
-Telegram and WhatsApp can be used together or either alone
-(`WHATSAPP_ENABLED=0` disables WhatsApp). CallMeBot is best-effort: if
-Telegram is configured, a WhatsApp failure is logged as a warning and does
-not block saving state; if WhatsApp is the only channel, its failure blocks
-saving exactly like Telegram does. Bot messages are chunked under WhatsApp's
-4096-character limit.
+**b) TextMeBot — 2-day free demo, then $1/month to yourself**
+Request a key at textmebot.com (emailed), add your number and link your
+WhatsApp via the emailed links; secret: `TEXTMEBOT_APIKEY`.
+
+**c) CallMeBot — free, personal use (slots often full)**
+Note the current bot number at callmebot.com, WhatsApp it
+`I allow callmebot to send me messages`, and use the API key it replies
+with; secret: `CALLMEBOT_APIKEY`.
+
+Telegram and WhatsApp can be combined or either used alone
+(`WHATSAPP_ENABLED=0` disables WhatsApp). Third-party gateways are
+best-effort: if Telegram is configured, a WhatsApp failure is logged as a
+warning and does not block saving state; if WhatsApp is the only channel,
+its failure blocks saving exactly like Telegram. Messages are chunked under
+WhatsApp's 4096-character limit. Never commit API keys/tokens.
 
 ## Configuration
 
@@ -90,7 +103,8 @@ Real environment variables only — a `.env` *file* is not read. See
 | Variable | Default | Meaning |
 |---|---|---|
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | — | Telegram channel (with WhatsApp below, at least one channel required) |
-| `WHATSAPP_PHONE`, `CALLMEBOT_APIKEY` | — | Free WhatsApp channel via CallMeBot (see above) |
+| `WHATSAPP_PHONE` + one provider key | — | WhatsApp channel: `WHATSAPP_TOKEN`+`WHATSAPP_PHONE_NUMBER_ID` (Meta), `TEXTMEBOT_APIKEY`, or `CALLMEBOT_APIKEY` |
+| `WHATSAPP_PROVIDER`, `WHATSAPP_API_VERSION` | auto, `v22.0` | Force provider / Meta Graph API version |
 | `WHATSAPP_ENABLED` | on when configured | `0` disables WhatsApp |
 | `FORCE_REPORT` | off | `1` = full report this run |
 | `PRICE_ALERT_MIN_PCT` | `0` (any change) | Only alert moves ≥ this % (stored price still updates, so slow drift alerts once a single move crosses the threshold) |
