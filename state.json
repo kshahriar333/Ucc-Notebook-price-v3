@@ -40,7 +40,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -69,7 +69,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 35,
+      "fails": 36,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -155,7 +155,7 @@
   "UN34YSI025": {
     "Ryans": {
       "alerted": true,
-      "fails": 10,
+      "fails": 11,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
@@ -216,7 +216,7 @@
   "UN35MSI027": {
     "Ryans": {
       "alerted": true,
-      "fails": 10,
+      "fails": 11,
       "last_change": "2026-12-08",
       "price": null,
       "sku_status": "VERIFIED",
@@ -224,14 +224,14 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 10,
+      "fails": 11,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
     },
     "Techland": {
       "alerted": true,
-      "fails": 10,
+      "fails": 11,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
@@ -292,7 +292,7 @@
     },
     "Techland": {
       "alerted": true,
-      "fails": 10,
+      "fails": 11,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
