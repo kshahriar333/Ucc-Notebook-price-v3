@@ -116,6 +116,32 @@ class WhatsAppSenderTests(unittest.TestCase):
         self.assertEqual(payload["type"], "text")
         self.assertEqual(payload["text"]["body"], "Price drop!")
 
+    def test_meta_template_send_success(self):
+        resp = FakeResp(200, '{"messages":[{"id":"wamid.2"}]}', data={"messages": [{"id": "wamid.2"}]})
+        sess = FakeSession(resp)
+        whatsapp_sender.send_whatsapp("Price drop alert text", "+8801712345678",
+                                      meta_token="tok123", phone_number_id="999888",
+                                      template_name="price_alert", template_lang="en_US", session=sess)
+        url, payload, headers = sess.posts[0]
+        self.assertTrue(url.endswith("/v22.0/999888/messages"))
+        self.assertEqual(payload["type"], "template")
+        self.assertEqual(payload["template"]["name"], "price_alert")
+        self.assertEqual(payload["template"]["language"]["code"], "en_US")
+        param = payload["template"]["components"][0]["parameters"][0]
+        self.assertEqual(param, {"type": "text", "text": "Price drop alert text"})
+
+    def test_meta_template_chunks_long_text(self):
+        resp = FakeResp(200, '{"messages":[{"id":"x"}]}', data={"messages": [{"id": "x"}]})
+        sess = FakeSession(resp)
+        long_text = "\n".join("line %03d price" % i for i in range(200))
+        whatsapp_sender.send_whatsapp(long_text, "8801712345678",
+                                      meta_token="tok", phone_number_id="42",
+                                      template_name="price_alert", session=sess)
+        self.assertGreater(len(sess.posts), 1)
+        for _, payload, _ in sess.posts:
+            text = payload["template"]["components"][0]["parameters"][0]["text"]
+            self.assertLessEqual(len(text), whatsapp_sender.TEMPLATE_PARAM_LIMIT)
+
     def test_meta_error_raises(self):
         resp = FakeResp(401, '{"error":{"message":"bad token"}}', data={"error": {"message": "bad token"}})
         sess = FakeSession(resp)

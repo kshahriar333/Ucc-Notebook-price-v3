@@ -521,6 +521,8 @@ def main():
         "meta_token": os.getenv("WHATSAPP_TOKEN"),
         "phone_number_id": os.getenv("WHATSAPP_PHONE_NUMBER_ID"),
         "api_version": os.getenv("WHATSAPP_API_VERSION", "v22.0"),
+        "template_name": os.getenv("WHATSAPP_TEMPLATE_NAME") or None,
+        "template_lang": os.getenv("WHATSAPP_TEMPLATE_LANG", "en_US"),
         "provider": os.getenv("WHATSAPP_PROVIDER") or None,
     }
     from whatsapp_sender import is_configured as whatsapp_configured, send_whatsapp, normalize_phone

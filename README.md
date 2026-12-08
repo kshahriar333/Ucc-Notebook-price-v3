@@ -67,17 +67,33 @@ Alerts can also go to your WhatsApp number (`whatsapp_sender.py`). Pick any
 one provider (auto-detected: meta > textmebot > callmebot, or force with
 `WHATSAPP_PROVIDER`):
 
-**a) Meta WhatsApp Cloud API — official, free test setup**
-1. Create an app at developers.facebook.com and add the **WhatsApp** product.
-2. In WhatsApp → API Setup, copy the test **Phone number ID** and temporary
-   token; add your own number under *To* and verify it by OTP.
-3. For a permanent token: Business Settings → System Users → create an admin
-   system user → generate a token with `whatsapp_business_messaging`.
-4. Secrets: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_PHONE`
-   (recipient; `WHATSAPP_API_VERSION` defaults to `v22.0` — use the version
-   shown in your dashboard). Test recipients work with plain text; a
-   production number needs an approved template for business-initiated
-   messages outside WhatsApp's 24-hour window.
+**a) Meta WhatsApp Cloud API — official, free for personal alerts**
+1. Create an app at developers.facebook.com and add the **WhatsApp** product
+   (keep the app in Development mode — you then get Meta's free **test
+   number**, usable for up to 5 verified recipients, no payment method).
+2. In WhatsApp → API Setup, copy the test **Phone number ID** (the ID of the
+   *From* test number, not the business account ID); add your own number
+   under *To* and verify it by OTP. Send the dashboard's test message once
+   so you know the path works.
+3. Create a utility template: WhatsApp → Message templates → Create —
+   category **Utility**, name `price_alert`, language English (US), body
+   `{{1}}` (one variable; approvals are usually quick). Plain-text sending
+   only works inside a 24h reply window, which an unattended bot cannot
+   rely on — template mode (`WHATSAPP_TEMPLATE_NAME=price_alert`) delivers
+   at any time, and on the test number that is free.
+4. For a permanent token: Business Settings → System users → create an
+   admin system user → Assign assets (your app + WhatsApp account, full
+   control) → Generate token with `whatsapp_business_messaging` (plus
+   `whatsapp_business_management` / `business_management`).
+5. Secrets: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_PHONE`
+   (recipient), `WHATSAPP_TEMPLATE_NAME=price_alert`
+   (`WHATSAPP_API_VERSION` defaults to `v22.0` — use the version shown in
+   your dashboard; `WHATSAPP_TEMPLATE_LANG` defaults to `en_US`).
+   Honest limits: the test number is meant for testing (max 5 recipients —
+   fine when the only recipient is you) and Meta can change the terms; on a
+   production number every template is billed per message (Bangladesh
+   utility ≈ $0.0037) and service messages are free only for the first
+   1,000 per number per month.
 
 **b) TextMeBot — 2-day free demo, then $1/month to yourself**
 Request a key at textmebot.com (emailed), add your number and link your

@@ -37,6 +37,7 @@ CALLMEBOT_URL = "https://api.callmebot.com/whatsapp.php"
 TEXTMEBOT_URL = "https://api.textmebot.com/send.php"
 META_GRAPH_BASE = "https://graph.facebook.com"
 MESSAGE_LIMIT = 3900  # WhatsApp allows 4096 chars; keep the same margin as Telegram chunking
+TEMPLATE_PARAM_LIMIT = 900  # keep each template body variable comfortably short
 PROVIDERS = ("meta", "textmebot", "callmebot")
 
 
@@ -140,7 +141,8 @@ def _send_textmebot(session, phone, apikey, chunks, timeout):
         return response
 
 
-def _send_meta(session, phone, token, phone_number_id, api_version, chunks, timeout):
+def _send_meta(session, phone, token, phone_number_id, api_version, chunks, timeout,
+               template_name=None, template_lang="en_US"):
     url = f"{META_GRAPH_BASE}/{api_version}/{phone_number_id}/messages"
     headers = {"Authorization": f"Bearer {str(token).strip()}",
                "Content-Type": "application/json"}
@@ -164,13 +166,32 @@ def _send_meta(session, phone, token, phone_number_id, api_version, chunks, time
         return response
 
     for chunk in chunks:
-        payload = {
-            "messaging_product": "whatsapp",
-            "recipient_type": "individual",
-            "to": phone,
-            "type": "text",
-            "text": {"body": chunk},
-        }
+        if template_name:
+            # Template messages can be delivered at any time (no 24h window
+            # needed). The template body is a single {{1}} variable holding
+            # the alert text. On the free Meta test number this sends to a
+            # verified test recipient; no payment method is required.
+            payload = {
+                "messaging_product": "whatsapp",
+                "to": phone,
+                "type": "template",
+                "template": {
+                    "name": template_name,
+                    "language": {"code": template_lang},
+                    "components": [{
+                        "type": "body",
+                        "parameters": [{"type": "text", "text": chunk}],
+                    }],
+                },
+            }
+        else:
+            payload = {
+                "messaging_product": "whatsapp",
+                "recipient_type": "individual",
+                "to": phone,
+                "type": "text",
+                "text": {"body": chunk},
+            }
         _send_with_retry("Meta WhatsApp", lambda: send_payload(payload), session, timeout)
         # Meta also enforces a messaging rate limit (80 msg/s at the low
         # tier); a short pause keeps us well below it.
@@ -179,20 +200,28 @@ def _send_meta(session, phone, token, phone_number_id, api_version, chunks, time
 
 def send_whatsapp(text, phone, apikey=None, textmebot_apikey=None, meta_token=None,
                   phone_number_id=None, api_version="v22.0", provider=None,
+                  template_name=None, template_lang="en_US",
                   session=None, timeout=20):
-    """Send one message (chunked if needed) via the configured provider."""
+    """Send one message (chunked if needed) via the configured provider.
+
+    With template_name set, the Meta provider sends template messages
+    (deliverable any time, e.g. on the free test number)."""
     phone = normalize_phone(phone)
     chosen = resolve_provider(apikey, textmebot_apikey, meta_token, phone_number_id, provider)
     if not phone or not chosen:
         raise ValueError(
             "No WhatsApp provider configured: set WHATSAPP_TOKEN + "
             "WHATSAPP_PHONE_NUMBER_ID (meta), TEXTMEBOT_APIKEY, or CALLMEBOT_APIKEY")
-    chunks = chunk_message(text)
+    if chosen == "meta" and template_name:
+        chunks = chunk_message(text, limit=TEMPLATE_PARAM_LIMIT)
+    else:
+        chunks = chunk_message(text)
     own_session = session is None
     session = session or requests.Session()
     try:
         if chosen == "meta":
-            _send_meta(session, phone, meta_token, phone_number_id, api_version, chunks, timeout)
+            _send_meta(session, phone, meta_token, phone_number_id, api_version, chunks,
+                       timeout, template_name=template_name, template_lang=template_lang)
         elif chosen == "textmebot":
             _send_textmebot(session, phone, textmebot_apikey, chunks, timeout)
         else:
