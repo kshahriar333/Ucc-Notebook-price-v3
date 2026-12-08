@@ -512,9 +512,15 @@ def main():
     use_existing = "--use-existing-products" in sys.argv or \
         os.getenv("USE_EXISTING_PRODUCTS", "").lower() in ("1", "true", "yes")
     token, chat_id = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
-    if not dry and not (token and chat_id):
-        sys.exit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID. "
-                 "Add them as GitHub Secrets, or use --dry-run.")
+    telegram_on = bool(token and chat_id)
+    whatsapp_phone, whatsapp_key = os.getenv("WHATSAPP_PHONE"), os.getenv("CALLMEBOT_APIKEY")
+    whatsapp_enabled = os.getenv("WHATSAPP_ENABLED", "1").lower() not in ("0", "false", "no")
+    from whatsapp_sender import is_configured as whatsapp_configured, send_whatsapp
+    whatsapp_on = whatsapp_configured(whatsapp_phone, whatsapp_key, whatsapp_enabled)
+    if not dry and not (telegram_on or whatsapp_on):
+        sys.exit("No alert channel configured. Set TELEGRAM_BOT_TOKEN + "
+                 "TELEGRAM_CHAT_ID and/or WHATSAPP_PHONE + CALLMEBOT_APIKEY "
+                 "(GitHub Secrets), or use --dry-run.")
 
     if use_existing:
         products = load_json(PRODUCTS_FILE, [])
@@ -561,12 +567,27 @@ def main():
     else:
         new_state["_meta"] = meta
 
+    whatsapp_failed = 0
     for m in messages:
         if dry:
             print(m, "\n" + "-" * 40)
         else:
-            send_telegram(m, token, chat_id)   # if this fails, state is NOT saved
+            if telegram_on:
+                send_telegram(m, token, chat_id)   # if this fails, state is NOT saved
+            if whatsapp_on:
+                try:
+                    send_whatsapp(m, whatsapp_phone, whatsapp_key)
+                except Exception as exc:
+                    # Best effort when Telegram also delivered: a flaky free
+                    # WhatsApp gateway must not lose the alert/state. When
+                    # WhatsApp is the ONLY channel, fail like Telegram does.
+                    whatsapp_failed += 1
+                    print(f"WARNING: WhatsApp send failed ({exc})")
+                    if not telegram_on:
+                        raise
     print(f"Done. Messages: {len(messages)}")
+    if whatsapp_on and not dry:
+        print(f"WhatsApp (CallMeBot): {len(messages) - whatsapp_failed} sent, {whatsapp_failed} failed")
 
     if report_path:
         write_price_report(report_path, products, new_state, now)

@@ -61,6 +61,27 @@ The first successful run sends one Telegram baseline summary even if an
 older `state.json` already exists (tracked via `_meta.baseline_sent`).
 Unmatched products are reported as not found/unverified.
 
+## WhatsApp alerts (free, optional)
+
+Alerts can also be sent to your own WhatsApp number for free via the
+[CallMeBot](https://www.callmebot.com/blog/free-api-whatsapp-messages/) API
+(`whatsapp_sender.py`). One-time setup:
+
+1. Note the **current** bot number shown on that page (it changes; if slots
+   are full, check back later).
+2. Save it as a contact and WhatsApp it: `I allow callmebot to send me messages`
+3. The bot replies with your API key. Test it in a browser:
+   `https://api.callmebot.com/whatsapp.php?phone=8801XXXXXXXXX&text=Test&apikey=YOUR_KEY`
+4. Put `WHATSAPP_PHONE` (international format) and `CALLMEBOT_APIKEY` in the
+   environment / GitHub Secrets. Never commit the key.
+
+Telegram and WhatsApp can be used together or either alone
+(`WHATSAPP_ENABLED=0` disables WhatsApp). CallMeBot is best-effort: if
+Telegram is configured, a WhatsApp failure is logged as a warning and does
+not block saving state; if WhatsApp is the only channel, its failure blocks
+saving exactly like Telegram does. Bot messages are chunked under WhatsApp's
+4096-character limit.
+
 ## Configuration
 
 Real environment variables only — a `.env` *file* is not read. See
@@ -68,7 +89,9 @@ Real environment variables only — a `.env` *file* is not read. See
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | — | Required for real runs |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | — | Telegram channel (with WhatsApp below, at least one channel required) |
+| `WHATSAPP_PHONE`, `CALLMEBOT_APIKEY` | — | Free WhatsApp channel via CallMeBot (see above) |
+| `WHATSAPP_ENABLED` | on when configured | `0` disables WhatsApp |
 | `FORCE_REPORT` | off | `1` = full report this run |
 | `PRICE_ALERT_MIN_PCT` | `0` (any change) | Only alert moves ≥ this % (stored price still updates, so slow drift alerts once a single move crosses the threshold) |
 | `USE_EXISTING_PRODUCTS` | off | `1` / `--use-existing-products` = skip discovery, monitor saved `products.json` |
