@@ -2,10 +2,10 @@
   "A71579G": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 108400,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "SPEC_MATCH",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": false,
@@ -17,8 +17,8 @@
     "Techland": {
       "alerted": false,
       "fails": 0,
-      "last_change": "2026-12-10",
-      "price": 108500,
+      "last_change": "2026-12-11",
+      "price": 108400,
       "sku_status": "SPEC_MATCH",
       "status": "OK"
     },
@@ -33,14 +33,14 @@
   "NHQX9SI001": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 279900,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 39,
+      "fails": 40,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -62,14 +62,14 @@
   "UN34GSI033": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 88000,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 39,
+      "fails": 40,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -91,10 +91,10 @@
   "UN34RSI01X": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 67900,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": false,
@@ -113,7 +113,7 @@
     },
     "UCC": {
       "alerted": true,
-      "fails": 2,
+      "fails": 3,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
@@ -122,11 +122,11 @@
   "UN34YSI024": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "last_change": "2026-12-07",
       "price": 79900,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": false,
@@ -155,10 +155,10 @@
   "UN34YSI025": {
     "Ryans": {
       "alerted": true,
-      "fails": 14,
+      "fails": 15,
       "price": null,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OUT_OF_STOCK"
     },
     "Star Tech": {
       "alerted": false,
@@ -186,10 +186,10 @@
   "UN35MSI026": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 85000,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": false,
@@ -215,23 +215,23 @@
   },
   "UN35MSI027": {
     "Ryans": {
-      "alerted": true,
-      "fails": 14,
+      "alerted": false,
+      "fails": 0,
       "last_change": "2026-12-08",
-      "price": null,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "price": 64500,
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 14,
+      "fails": 15,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
     },
     "Techland": {
       "alerted": true,
-      "fails": 14,
+      "fails": 15,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
@@ -247,10 +247,10 @@
   "UN35MSI02B": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 77500,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": false,
@@ -278,10 +278,10 @@
   "UN37GSI007": {
     "Ryans": {
       "alerted": false,
-      "fails": 1,
+      "fails": 0,
       "price": 59000,
-      "sku_status": "UNVERIFIED",
-      "status": "BLOCKED"
+      "sku_status": "VERIFIED",
+      "status": "OK"
     },
     "Star Tech": {
       "alerted": false,
@@ -292,14 +292,14 @@
     },
     "Techland": {
       "alerted": true,
-      "fails": 14,
+      "fails": 15,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
     },
     "UCC": {
       "alerted": true,
-      "fails": 2,
+      "fails": 3,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
