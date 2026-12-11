@@ -33,14 +33,14 @@
   "NHQX9SI001": {
     "Ryans": {
       "alerted": false,
-      "fails": 0,
+      "fails": 1,
       "price": 279900,
-      "sku_status": "VERIFIED",
-      "status": "OK"
+      "sku_status": "UNVERIFIED",
+      "status": "SKU_UNVERIFIED"
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 40,
+      "fails": 41,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -69,7 +69,7 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 40,
+      "fails": 41,
       "sku_status": "UNVERIFIED",
       "status": "NO_MATCH"
     },
@@ -92,7 +92,8 @@
     "Ryans": {
       "alerted": false,
       "fails": 0,
-      "price": 67900,
+      "last_change": "2026-12-11",
+      "price": 66500,
       "sku_status": "VERIFIED",
       "status": "OK"
     },
@@ -113,7 +114,7 @@
     },
     "UCC": {
       "alerted": true,
-      "fails": 3,
+      "fails": 4,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
@@ -155,7 +156,7 @@
   "UN34YSI025": {
     "Ryans": {
       "alerted": true,
-      "fails": 15,
+      "fails": 16,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
@@ -224,14 +225,14 @@
     },
     "Star Tech": {
       "alerted": true,
-      "fails": 15,
+      "fails": 16,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
     },
     "Techland": {
       "alerted": true,
-      "fails": 15,
+      "fails": 16,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
@@ -248,7 +249,8 @@
     "Ryans": {
       "alerted": false,
       "fails": 0,
-      "price": 77500,
+      "last_change": "2026-12-11",
+      "price": 76000,
       "sku_status": "VERIFIED",
       "status": "OK"
     },
@@ -278,10 +280,10 @@
   "UN37GSI007": {
     "Ryans": {
       "alerted": false,
-      "fails": 0,
-      "price": 59000,
+      "fails": 1,
+      "price": null,
       "sku_status": "VERIFIED",
-      "status": "OK"
+      "status": "OUT_OF_STOCK"
     },
     "Star Tech": {
       "alerted": false,
@@ -292,14 +294,14 @@
     },
     "Techland": {
       "alerted": true,
-      "fails": 15,
+      "fails": 16,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
     },
     "UCC": {
       "alerted": true,
-      "fails": 3,
+      "fails": 4,
       "price": null,
       "sku_status": "VERIFIED",
       "status": "OUT_OF_STOCK"
