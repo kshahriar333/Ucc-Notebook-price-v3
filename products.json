@@ -17,13 +17,13 @@
     "urls": {
       "UCC": "https://www.ucc.com.bd/Acer-Aspire-15-AS15-42-R7-Ryzen-7-7730U-8GB-DDR4-3200MHz-512GB-NVMe-SSD-15.6-Inch-FHD-IPS-Backlit-Pure-Silver-Laptop",
       "Ryans": "",
-      "Star Tech": "https://www.startech.com.bd/acer-aspire-15-as15-42-r7-ryzen-7-15-inch-laptop",
+      "Star Tech": "",
       "Techland": "https://www.techlandbd.com/acer-aspire-15-as15-42-r7-8gb-ram-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
       "Ryans": "NO_MATCH",
-      "Star Tech": "EXACT_SKU",
+      "Star Tech": "NO_MATCH",
       "Techland": "EXACT_SKU"
     },
     "site_errors": {
