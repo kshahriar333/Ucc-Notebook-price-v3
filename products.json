@@ -235,13 +235,13 @@
       "UCC": "https://www.ucc.com.bd/acer-aspire-7-a715-79g-intel-core-5-210h-16gb-ddr4-512-pcie-nvme-rtx-3050-4gb-graphics-fhd-ips-144hz-flame-black-gaming-laptop",
       "Ryans": "",
       "Star Tech": "https://www.startech.com.bd/acer-aspire-7-a715-79g-core-5-laptop",
-      "Techland": ""
+      "Techland": "https://www.techlandbd.com/acer-aspire-7-a715-79g-intel-core-5-210h-gaming-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
       "Ryans": "NO_MATCH",
       "Star Tech": "SPEC_MATCH",
-      "Techland": "NO_MATCH"
+      "Techland": "SPEC_MATCH"
     },
     "site_errors": {
       "Ryans": "Category unavailable: HTTP 403"
@@ -266,13 +266,13 @@
       "UCC": "https://www.ucc.com.bd/acer-travellite-tl14-52m-intel-13th-gen-core-i5-1335u-intel-iris-xe-graphics-business-laptop",
       "Ryans": "",
       "Star Tech": "https://www.startech.com.bd/acer-travellite-tl14-52m-core-i5-13th-gen-14-inch-fhd-laptop",
-      "Techland": ""
+      "Techland": "https://www.techlandbd.com/acer-travellite-tl14-52m-core-i5-13th-gen-14-fhd-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
       "Ryans": "NO_MATCH",
       "Star Tech": "EXACT_SKU",
-      "Techland": "NO_MATCH"
+      "Techland": "EXACT_SKU"
     },
     "site_errors": {
       "Ryans": "Category unavailable: HTTP 403"
@@ -297,13 +297,13 @@
       "UCC": "https://www.ucc.com.bd/index.php?route=product/product&product_id=5182",
       "Ryans": "",
       "Star Tech": "",
-      "Techland": ""
+      "Techland": "https://www.techlandbd.com/acer-predator-helios-neo-16s-ai-16gb-1tb-gaming-laptop"
     },
     "match_methods": {
       "UCC": "UCC_SOURCE",
       "Ryans": "NO_MATCH",
       "Star Tech": "NO_MATCH",
-      "Techland": "NO_MATCH"
+      "Techland": "EXACT_SKU"
     },
     "site_errors": {
       "Ryans": "Category unavailable: HTTP 403"
