@@ -3,7 +3,8 @@
     "Ryans": {
       "alerted": true,
       "fails": 55,
-      "price": 108400,
+      "last_change": "2027-01-01",
+      "price": 112500,
       "sku_status": "UNVERIFIED",
       "status": "BLOCKED"
     },
@@ -203,8 +204,8 @@
     "Ryans": {
       "alerted": true,
       "fails": 55,
-      "last_change": "2026-12-07",
-      "price": 79900,
+      "last_change": "2027-01-01",
+      "price": 81900,
       "sku_status": "UNVERIFIED",
       "status": "BLOCKED"
     },
@@ -237,7 +238,8 @@
     "Ryans": {
       "alerted": true,
       "fails": 71,
-      "price": null,
+      "last_change": "2027-01-01",
+      "price": 72500,
       "sku_status": "UNVERIFIED",
       "status": "BLOCKED"
     },
@@ -383,8 +385,8 @@
     "Ryans": {
       "alerted": true,
       "fails": 55,
-      "last_change": "2026-12-11",
-      "price": 76000,
+      "last_change": "2027-01-01",
+      "price": 76900,
       "sku_status": "UNVERIFIED",
       "status": "BLOCKED"
     },

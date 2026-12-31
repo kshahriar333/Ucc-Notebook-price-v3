@@ -3406,3 +3406,11 @@
 {"ts": "2026-12-31T19:37:29.763529+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Ryans", "price": 279900, "status": "BLOCKED"}
 {"ts": "2026-12-31T19:37:29.763529+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Star Tech", "price": null, "status": "NO_MATCH"}
 {"ts": "2026-12-31T19:37:29.763529+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Techland", "price": 279900, "status": "OK"}
+{"ts": "2027-01-01T03:14:52.841722+06:00", "id": "UN35MSI027", "sku": "UN.35MSI.027", "site": "Ryans", "price": 64500, "status": "OK", "source": "manual"}
+{"ts": "2027-01-01T03:14:52.841722+06:00", "id": "UN34YSI025", "sku": "UN.34YSI.025", "site": "Ryans", "price": 72500, "status": "OK", "source": "manual"}
+{"ts": "2027-01-01T03:14:52.841722+06:00", "id": "UN35MSI02B", "sku": "UN.35MSI.02B", "site": "Ryans", "price": 76900, "status": "OK", "source": "manual"}
+{"ts": "2027-01-01T03:14:52.841722+06:00", "id": "UN35MSI026", "sku": "UN.35MSI.026", "site": "Ryans", "price": 85000, "status": "OK", "source": "manual"}
+{"ts": "2027-01-01T03:14:52.841722+06:00", "id": "UN34YSI024", "sku": "UN.34YSI.024", "site": "Ryans", "price": 81900, "status": "OK", "source": "manual"}
+{"ts": "2027-01-01T03:14:52.841722+06:00", "id": "UN34GSI033", "sku": "UN.34GSI.033", "site": "Ryans", "price": 88000, "status": "OK", "source": "manual"}
+{"ts": "2027-01-01T03:14:52.841722+06:00", "id": "A71579G", "sku": "A715-79G", "site": "Ryans", "price": 112500, "status": "OK", "source": "manual"}
+{"ts": "2027-01-01T03:14:52.841722+06:00", "id": "NHQX9SI001", "sku": "NH.QX9SI.001", "site": "Ryans", "price": 279900, "status": "OK", "source": "manual"}
